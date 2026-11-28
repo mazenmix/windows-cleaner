@@ -2,7 +2,7 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-11-28T11:25:31.081Z",
+  "rendered_at": "2026-11-28T19:01:38.313Z",
   "fuel": [
     {
       "name": "Shell",
@@ -21,8 +21,8 @@
       ],
       "eGas": null,
       "prem95": [
-        78.06,
-        -2.96
+        78.05,
+        -2.97
       ],
       "prem97": [
         81.42,
@@ -66,21 +66,21 @@
       "name": "Caltex",
       "stations": 131,
       "diesel": [
-        85.54,
-        -2.6
+        85.55,
+        -2.59
       ],
       "premDiesel": [
         90.35,
         -2.6
       ],
       "unleaded91": [
-        71.24,
-        -3.03
+        71.22,
+        -3.05
       ],
       "eGas": null,
       "prem95": [
-        76.55,
-        -3.15
+        76.51,
+        -3.19
       ],
       "prem97": [
         77.81,
