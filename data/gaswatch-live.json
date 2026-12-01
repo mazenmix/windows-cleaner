@@ -2,7 +2,7 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-11-29T07:46:28.977Z",
+  "rendered_at": "2026-12-01T04:56:44.549Z",
   "fuel": [
     {
       "name": "Shell",
@@ -37,16 +37,16 @@
       "name": "Petron",
       "stations": 240,
       "diesel": [
-        84,
-        -2.6
+        83.98,
+        -2.62
       ],
       "premDiesel": [
         87.31,
         -2.61
       ],
       "unleaded91": [
-        67.5,
-        -3.06
+        67.46,
+        -3.1
       ],
       "eGas": null,
       "prem95": [
@@ -66,25 +66,25 @@
       "name": "Caltex",
       "stations": 131,
       "diesel": [
-        85.55,
-        -2.59
+        85.51,
+        -2.63
       ],
       "premDiesel": [
-        90.35,
-        -2.6
+        90.32,
+        -2.63
       ],
       "unleaded91": [
-        71.22,
-        -3.05
+        71.19,
+        -3.08
       ],
       "eGas": null,
       "prem95": [
-        76.51,
-        -3.19
+        76.48,
+        -3.22
       ],
       "prem97": [
-        77.81,
-        -3
+        77.72,
+        -3.09
       ],
       "kerosene": [
         114.15,
@@ -121,16 +121,16 @@
       "name": "Seaoil",
       "stations": 71,
       "diesel": [
-        83.04,
-        -2.7
+        82.98,
+        -2.76
       ],
       "premDiesel": [
         88.83,
         -2.6
       ],
       "unleaded91": [
-        65.74,
-        -3.29
+        65.68,
+        -3.35
       ],
       "eGas": [
         97.91,
@@ -141,8 +141,8 @@
         -3.29
       ],
       "prem97": [
-        69.52,
-        -3.19
+        69.46,
+        -3.25
       ],
       "kerosene": [
         120.28,
