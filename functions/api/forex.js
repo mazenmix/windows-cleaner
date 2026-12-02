@@ -18,13 +18,6 @@ const LAST_PUBLISHED={
    USD:[62.2500,62.7500],EUR:[70.5500,72.2600],GBP:[81.8100,84.2000],JPY:[0.3869,0.4003],
    AUD:[43.4200,44.9500],CAD:[43.3300,44.8300],SGD:[47.8021,49.4540],HKD:[7.8549,8.0401]
   }
- },
- BPI:{
-  updated:"09:21 AM, September 25, 2026",
-  rates:{
-   USD:[62.40,62.90],EUR:[69.7061,72.8102],GBP:[80.9744,84.5887],JPY:[0.3862,0.4034],
-   AUD:[42.9579,44.8740],CAD:[43.7757,44.8207],SGD:[48.3821,49.5310],HKD:[7.8965,8.0836]
-  }
  }
 };
 
@@ -156,6 +149,71 @@ async function loadPublished(name,url,type="bank"){
  );
 }
 
+function bpiText(v){return String(v||"").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&(?:nbsp|#160|#xA0);/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim()}
+
+function bpiDate(text){
+ const m=bpiText(text).match(/\bas of\s+(\d{1,2}):(\d{2})\s*(AM|PM)\s*,?\s*([A-Z][a-z]+)\s+(\d{1,2}),?\s+(20\d{2})/i);
+ if(!m)return null;
+ const months=["january","february","march","april","may","june","july","august","september","october","november","december"];
+ const month=months.indexOf(m[4].toLowerCase());
+ const h=Number(m[1]),min=Number(m[2]),day=Number(m[5]),year=Number(m[6]);
+ if(month<0||h<1||h>12||min>59||day<1||day>31)return null;
+ const local=Date.UTC(year,month,day,h%12+(m[3].toUpperCase()==="PM"?12:0),min);
+ if(new Date(local).getUTCMonth()!==month)return null;
+ return {label:m[0].replace(/^as of\s+/i,""),ms:local-8*3600000};
+}
+
+function bpiRates(text){
+ const rates={};
+ const codes=["USD","EUR","GBP","JPY","AUD","CAD","SGD","HKD"];
+ const rows=[];
+ for(const m of String(text).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
+  rows.push([...m[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(x=>bpiText(x[1])));
+ }
+ for(const line of String(text).split(/\r?\n/)){
+  if(line.includes("|"))rows.push(line.trim().replace(/^\||\|$/g,"").split("|").map(x=>bpiText(x).replace(/\*\*/g,"")));
+ }
+ for(const row of rows){
+  if(row.length!==3)continue;
+  const code=row[0].match(/^\s*\(?([A-Z]{3})\)?(?:\s|$)/)?.[1];
+  if(!codes.includes(code)||!/^\d[\d,]*(?:\.\d+)?$/.test(row[1])||!/^\d[\d,]*(?:\.\d+)?$/.test(row[2]))continue;
+  const b=Number(row[1].replace(/,/g,"")),a=Number(row[2].replace(/,/g,""));
+  if(b>0&&a>=b&&a/b<1.3&&a<100000)rates[code]=[b,a];
+ }
+ return rates;
+}
+
+function bpiFresh(date,now=Date.now()){
+ return !!date&&date.ms<=now+15*60000&&now-date.ms<=4*86400000;
+}
+
+async function loadBPI(){
+ const url=SOURCES.BPI;
+ const endpoints=[url,"https://r.jina.ai/"+url,withFreshParam(url)];
+ const candidates=await Promise.allSettled(endpoints.map(async endpoint=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);
+  try{
+   const headers={
+    "user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "accept":"text/html,text/plain,application/xhtml+xml,*/*",
+    "accept-language":"en-PH,en;q=0.9",
+    "cache-control":"no-cache, no-store",
+    "pragma":"no-cache"
+   };
+   if(endpoint.startsWith("https://r.jina.ai/")){headers["X-No-Cache"]="true";headers["X-Return-Format"]="markdown";}
+   const r=await fetch(endpoint,{headers,signal:controller.signal,cf:{cacheTtl:0,cacheEverything:false}});
+   if(!r.ok)throw Error("BPI HTTP "+r.status);
+   const text=await r.text(),date=bpiDate(text),rates=bpiRates(text);
+   if(!bpiFresh(date)||!rates.USD||Object.keys(rates).length<5)throw Error("BPI rate table incomplete or stale");
+   return {date,rates};
+  }finally{clearTimeout(timer)}
+ }));
+ const valid=candidates.filter(r=>r.status==="fulfilled").map(r=>r.value).sort((a,b)=>b.date.ms-a.date.ms||Object.keys(b.rates).length-Object.keys(a.rates).length);
+ if(!valid.length)throw Error("No fresh verified BPI table: "+candidates.map(r=>r.status==="rejected"?String(r.reason):"ok").join(" | "));
+ const best=valid[0];
+ return provider("BPI","bank",url,best.rates,best.date.label,"live","Official BPI published indicative rates (Philippine time).",new Date().toISOString());
+}
+
 async function loadBDORenderedFeed(){
  const url=BDO_RENDERED_FEED+"?ts="+Date.now();
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
@@ -249,7 +307,7 @@ async function loadAll(previous){
  ];
  const results=await Promise.allSettled([
   loadBDO(),
-  loadPublished("BPI",SOURCES.BPI),
+  loadBPI(),
   loadRCBC()
  ]);
  const providers=[];
@@ -263,7 +321,10 @@ async function loadAll(previous){
   }
 
   const old=(previous||[]).find(x=>x.name===name&&Object.keys(x.rates||{}).length);
-  if(old){
+  if(name==="BPI"){
+   const date=old&&bpiDate("As of "+old.updated);
+   providers.push(provider(name,"bank",url,{},date?date.label:"","unavailable","BPI source could not be verified; old quotes are excluded from comparisons."));
+  }else if(old){
    providers.push({
     ...old,
     status:"last_verified",
@@ -303,8 +364,8 @@ export async function onRequestGet(context){
  const cache=caches.default;
 
  // V2 keys deliberately invalidate the old cache that contained seeded rates.
- const freshKey=new Request(u.origin+"/api/forex-cache-v3");
- const lkgKey=new Request(u.origin+"/api/forex-last-good-v3");
+ const freshKey=new Request(u.origin+"/api/forex-cache-v4");
+ const lkgKey=new Request(u.origin+"/api/forex-last-good-v4");
 
  if(!force){
   const hit=await cache.match(freshKey);
@@ -352,7 +413,7 @@ export async function onRequestGet(context){
    return json({
     ok:true,
     currencies:CURRENCIES,
-    providers:previous.map(x=>({...x,status:"last_verified"})),
+    providers:previous.map(x=>x.name==="BPI"?{...x,rates:{},status:"unavailable",source_note:"BPI source unavailable; old quotes excluded."}:{...x,status:"last_verified"}),
     checked_at:new Date().toISOString(),
     live_count:0,
     note:"Official sources were checked but are temporarily unavailable — last genuinely fetched rates are retained.",
