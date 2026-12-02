@@ -2,27 +2,27 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-12-01T23:24:11.997Z",
+  "rendered_at": "2026-12-02T18:20:14.815Z",
   "fuel": [
     {
       "name": "Shell",
       "stations": 204,
       "diesel": [
-        84.82,
-        -2.59
-      ],
-      "premDiesel": [
-        90.29,
+        84.81,
         -2.6
       ],
+      "premDiesel": [
+        90.28,
+        -2.61
+      ],
       "unleaded91": [
-        72.35,
-        -3.03
+        72.29,
+        -3.09
       ],
       "eGas": null,
       "prem95": [
-        78.05,
-        -2.97
+        78.02,
+        -3
       ],
       "prem97": [
         81.42,
