@@ -424,3 +424,6 @@ header #visitorStats>.visitor-estimated, .topbar .nav #visitorStats>.visitor-est
 .header .navbar:has(> #visitorStats)>.brand>span:not(.brandcopy):not(.mx-global-brand-text){
  line-height:1.2!important;overflow:visible!important;
 }
+
+/* Main navigation scrolls away and returns only at the page top. */
+header.header,header.topbar{position:relative!important;top:auto!important}
