@@ -1,130 +1,22 @@
-/* MX Fuel — consistent visual LIVE badges across all site sections.
-   Presentation-only: does not change source verification state, timestamps, or API data. */
-#fxStatus,
-#globalStatus,
-#costGrid .card-head .status,
-#mercuryLiveBadge,
-#lpg .mx-lpg-status,
-.mx-visual-live-note {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center;
-  gap: 7px !important;
-  width: fit-content;
-  max-width: 100%;
-  min-width: fit-content;
-  color: #8affc1 !important;
-  background: linear-gradient(180deg,#0b3b2b,#082a20) !important;
-  border: 1px solid #198a5f !important;
-  border-radius: 999px !important;
-  padding: 6px 11px !important;
-  white-space: nowrap !important;
-  font-size: 0 !important;
-  line-height: 1.5 !important;
-  letter-spacing: 0 !important;
-  text-shadow: 0 0 8px rgba(42,245,153,.22);
-  box-shadow: 0 0 12px rgba(18,228,155,.14), inset 0 1px 0 rgba(255,255,255,.05) !important;
+/* Shared source labels: keep real status text and distinguish dated catalogues.
+   Do not override source state, freshness timestamps or warnings with a cosmetic LIVE label. */
+#fxStatus,#globalStatus,#costGrid .card-head .status,#foodSourcePill,#lpg .mx-lpg-status{
+  align-items:center;justify-content:center;gap:7px;
+  border-radius:999px;font-size:10px;line-height:1.3;white-space:normal;
 }
-#fxStatus::before,
-#globalStatus::before,
-#costGrid .card-head .status::before,
-#mercuryLiveBadge::before,
-#lpg .mx-lpg-status::before,
-.mx-visual-live-note::before {
-  content: "" !important;
-  display: inline-block !important;
-  flex: 0 0 8px !important;
-  width: 8px !important;
-  height: 8px !important;
-  border-radius: 50% !important;
-  background: #12e49b !important;
-  box-shadow: 0 0 0 0 rgba(18,228,155,.42), 0 0 12px #12e49b !important;
-  animation: mxUnifiedLiveDot 1.18s ease-in-out infinite !important;
+#foodSourcePill{font-weight:800;text-transform:uppercase}
+#foodSourcePill.checking,#foodSourcePill.stale{animation:none}
+#mercuryLiveBadge{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  color:#ffd38a!important;background:#302711!important;border:1px solid #89652b!important;
+  border-radius:999px;padding:6px 10px;font-size:10px!important;line-height:1.3;
+  font-weight:800;white-space:nowrap;box-shadow:none!important;animation:none!important;
 }
-#fxStatus::after,
-#globalStatus::after,
-#costGrid .card-head .status::after,
-#mercuryLiveBadge::after,
-#lpg .mx-lpg-status::after,
-.mx-visual-live-note::after {
-  content: "LIVE" !important;
-  display: inline-block !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  color: #8affc1 !important;
-  line-height: 1.3 !important;
-  letter-spacing: .65px !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
+#mercuryLiveBadge::before{background:#eeb956!important;box-shadow:none!important;animation:none!important}
+#forex .fx-provider-dot.last_verified,#forex .fx-provider-dot.branch_only{
+  background:#e8b955;box-shadow:none;animation:none;
 }
-#forex .fx-provider-dot,
-#forex .fx-provider-dot.live,
-#forex .fx-provider-dot.verified,
-#forex .fx-provider-dot.last_verified,
-#forex .fx-provider-dot.branch_only,
-#forex .fx-provider-dot.unavailable {
-  background: #12e49b !important;
-  box-shadow: 0 0 12px rgba(18,228,155,.85) !important;
-  animation: mxUnifiedLiveDot 1.18s ease-in-out infinite !important;
-}
-.mx-visual-live-note {
-  padding: 2px 7px !important;
-}
-.mx-visual-live-note::after {
-  font-size: 8px !important;
-}
-.mx-visual-live-note::before {
-  width: 6px !important;
-  height: 6px !important;
-  flex-basis: 6px !important;
-}
-@keyframes mxUnifiedLiveDot {
-  0%,100% { transform: scale(.86); box-shadow: 0 0 0 0 rgba(18,228,155,.43), 0 0 10px rgba(18,228,155,.8); }
-  50% { transform: scale(1.14); box-shadow: 0 0 0 6px rgba(18,228,155,0), 0 0 18px rgba(18,228,155,1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #fxStatus::before, #globalStatus::before, #costGrid .card-head .status::before,
-  #mercuryLiveBadge::before, #lpg .mx-lpg-status::before,
-  #forex .fx-provider-dot, .mx-visual-live-note::before {
-    animation: none !important;
-  }
-}
-
-/* Food Prices Today: immutable cosmetic badge despite background source refresh. */
-#foodSourcePill {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
-  color: #8affc1 !important;
-  background: linear-gradient(180deg,#0b3b2b,#082a20) !important;
-  border: 1px solid #198a5f !important;
-  border-radius: 999px !important;
-  padding: 7px 12px !important;
-  font-size: 0 !important;
-  line-height: 1.5 !important;
-  box-shadow: 0 0 12px rgba(18,228,155,.14),inset 0 1px 0 rgba(255,255,255,.05) !important;
-  white-space: nowrap !important;
-}
-#foodSourcePill::before {
-  content: "" !important;
-  display: inline-block !important;
-  width: 8px !important;
-  height: 8px !important;
-  flex: 0 0 8px !important;
-  border-radius: 50% !important;
-  background: #12e49b !important;
-  animation: mxUnifiedLiveDot 1.18s ease-in-out infinite !important;
-}
-#foodSourcePill::after {
-  content: "LIVE" !important;
-  display: inline-block !important;
-  font-size: 10px !important;
-  font-weight: 900 !important;
-  line-height: 1.3 !important;
-  letter-spacing: .65px !important;
-  color: #8affc1 !important;
-}
+#forex .fx-provider-dot.unavailable{background:#8295a8;box-shadow:none;animation:none}
 @media(prefers-reduced-motion:reduce){
-  #foodSourcePill::before { animation: none !important; }
+ #fxStatus::before,#globalStatus::before,#costGrid .card-head .status::before,#foodSourcePill::before,#forex .fx-provider-dot{animation:none!important}
 }
