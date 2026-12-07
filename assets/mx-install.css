@@ -407,3 +407,6 @@ header #visitorStats>.mx-install-now::after{width:20px;height:20px;flex-basis:20
  header #visitorStats>.visitor-chip{grid-template-columns:18px minmax(0,1fr) 5px!important;column-gap:5px!important;padding-inline:7px!important}
  header #visitorStats>.visitor-chip::before{width:18px;height:18px}
 }
+
+/* Estimated label font size only. */
+header #visitorStats>.visitor-estimated, .topbar .nav #visitorStats>.visitor-estimated{font-size:0!important}
