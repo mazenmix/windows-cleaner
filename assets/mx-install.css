@@ -513,3 +513,5 @@ header #visitorStats:has(>.mx-stat-capsule)>.visitor-estimated{display:none!impo
  header #visitorStats>.mx-stat-capsule .visitor-chip>b{font-size:11px!important}
  header #visitorStats>.mx-stat-capsule .mx-stat-est{font-size:8px}
 }
+
+header #visitorStats>.mx-stat-capsule .mx-stat-est{font-size:0!important}
