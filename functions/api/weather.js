@@ -139,10 +139,10 @@ function localRisks(f){
  };
 }
 async function searchPlaces(q){
- const u="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=20&language=en&format=json&countryCode=PH";
+ const u="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=100&language=en&format=json&countryCode=PH";
  const j=await fetchJson(u,8000);
- return (j.results||[]).filter(x=>x.country_code==="PH").slice(0,12).map(x=>({
-  id:x.id,name:x.name,admin1:x.admin1||"",admin2:x.admin2||"",latitude:x.latitude,longitude:x.longitude,elevation:x.elevation||null,timezone:x.timezone||"Asia/Manila"
+ return (j.results||[]).filter(x=>x.country_code==="PH").slice(0,60).map(x=>({
+  id:x.id,name:x.name,admin1:x.admin1||"",admin2:x.admin2||"",admin3:x.admin3||"",latitude:x.latitude,longitude:x.longitude,elevation:x.elevation||null,timezone:x.timezone||"Asia/Manila"
  }));
 }
 async function accuweather(context,lat,lon){
