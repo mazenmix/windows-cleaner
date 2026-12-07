@@ -410,3 +410,17 @@ header #visitorStats>.mx-install-now::after{width:20px;height:20px;flex-basis:20
 
 /* Estimated label font size only. */
 header #visitorStats>.visitor-estimated, .topbar .nav #visitorStats>.visitor-estimated{font-size:0!important}
+
+/* Keep the full glyph descenders inside the gradient-painted brand line. */
+.header .navbar:has(> #visitorStats)>.brand,
+.header .navbar:has(> #visitorStats)>.brand .brandcopy{
+ overflow:visible!important;height:auto!important;max-height:none!important;
+}
+.header .navbar:has(> #visitorStats)>.brand strong{
+ display:block!important;line-height:1.25!important;
+ padding-bottom:3px!important;overflow:visible!important;height:auto!important;max-height:none!important;
+}
+.header .navbar:has(> #visitorStats)>.brand .brandcopy>span,
+.header .navbar:has(> #visitorStats)>.brand>span:not(.brandcopy):not(.mx-global-brand-text){
+ line-height:1.2!important;overflow:visible!important;
+}
