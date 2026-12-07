@@ -190,6 +190,39 @@ def parse_doe_brand_medians(pdf_bytes):
     return medians
 
 
+
+FUELPRICE_URL = "https://www.fuelprice.ph/lpg-price-philippines"
+
+def parse_fuelprice_published():
+    # Read only dated 11 kg brand table; never infer a fresh quote from fetch time.
+    soup = BeautifulSoup(fetch(FUELPRICE_URL), "html.parser")
+    heading = next((h for h in soup.find_all(["h2","h3"]) if re.search(r"LPG price per brand", h.get_text(" ", strip=True), re.I)), None)
+    if heading is None:
+        raise RuntimeError("FuelPrice brand heading missing")
+    table = heading.find_next("table")
+    if table is None or "11 kg" not in table.get_text(" ", strip=True).lower():
+        raise RuntimeError("FuelPrice 11 kg table missing")
+    context = " ".join(heading.parent.stripped_strings)[:1200]
+    match = re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s*[–—-]\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s*(20\d{2})", context, re.I)
+    if not match:
+        raise RuntimeError("FuelPrice publication date missing")
+    stamp = datetime.strptime(" ".join(match.groups()), "%b %d %Y").replace(tzinfo=timezone.utc)
+    if stamp > datetime.now(timezone.utc):
+        raise RuntimeError("FuelPrice date is in the future")
+    aliases = {"gasul":"Petron Gasul","petron gasul":"Petron Gasul","phoenix super lpg":"Phoenix LPG","phoenix lpg":"Phoenix LPG","sl gas":"SL Gas","total gas":"Total Gas","totalgaz":"Total Gas","regasco":"Regasco","solane":"Solane"}
+    result = {}
+    for row in table.find_all("tr"):
+        cells = row.find_all("td")
+        if len(cells) < 2:
+            continue
+        name = aliases.get(re.sub(r"\s+", " ", cells[0].get_text(" ", strip=True)).lower())
+        price = money_number(cells[1].get_text(" ", strip=True))
+        if name and price:
+            result[name] = {"price":price,"published_at":stamp.isoformat(),"source":"FuelPrice.ph · Philippines average","source_url":FUELPRICE_URL}
+    if not result:
+        raise RuntimeError("FuelPrice brand readings unavailable")
+    return result
+
 def load_previous():
     if not OUT.exists():
         return {name: None for name in NAMES}, {}
@@ -246,7 +279,19 @@ def main():
     for name in verified:
         verified_at_by_brand[name] = now
 
+    published_fallbacks = previous_doc.get("published_fallbacks", {})
+    if not isinstance(published_fallbacks, dict):
+        published_fallbacks = {}
+    try:
+        for name, row in parse_fuelprice_published().items():
+            previous_row = published_fallbacks.get(name, {})
+            if row["published_at"][:10] >= str(previous_row.get("published_at", ""))[:10]:
+                published_fallbacks[name] = row
+    except Exception as e:
+        warnings.append(f"FuelPrice: {e}")
+
     payload = {
+        "published_fallbacks": published_fallbacks,
         "provider": "DOE Philippines + official brand ordering",
         "source_url": DOE_ROOT,
         "tank_kg": 11,

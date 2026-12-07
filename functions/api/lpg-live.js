@@ -15,7 +15,10 @@ export async function onRequestGet({request}){
  const last=Date.parse(date||'');
  const source=typeof doc.verified?.[name]==='string'?doc.verified[name]:null;
  const current=amount!==null&&!!source&&recent(last)&&recent(Date.parse(doc.checked_at||''));
- return {name,price:amount,last_verified_at:date,source,current,quality:amount===null?'unavailable':current?'current':recent(last)?'recent-reference':'old-reference'};
+ const alt=doc.published_fallbacks?.[name],altDate=Date.parse(alt?.published_at||'');
+ const usable=!current&&typeof alt?.price==='number'&&Number.isFinite(alt.price)&&alt.price>=300&&alt.price<=10000&&Number.isFinite(altDate)&&altDate<=now;
+ if(usable)return {name,price:alt.price,last_verified_at:alt.published_at,source:alt.source,source_url:alt.source_url,current:false,quality:'published-reference'};
+ return {name,price:amount,last_verified_at:date,source:source||null,current,quality:amount===null?'unavailable':current?'current':recent(last)?'recent-reference':'old-reference'};
  });
  return reply({ok:true,provider:doc.provider,source_url:doc.source_url,tank_kg:11,source_updated_at:doc.checked_at||null,prices_are_estimates:true,brands,source_warnings:Array.isArray(doc.warnings)?doc.warnings:[]});
  }catch(e){return reply({ok:false,error:'Official LPG snapshot unavailable'},503)}
