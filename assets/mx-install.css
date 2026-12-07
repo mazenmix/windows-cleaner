@@ -448,3 +448,68 @@ body .ticker>.ticker-inner{border-radius:0!important;border-inline:0!important;p
 #mxCelebrityStage .celeb-buzz{box-sizing:border-box;width:var(--mx-ticker-width,calc(100% + 44px));max-width:none!important;left:50%;transform:translateX(-50%);margin-inline:0!important;border-radius:0!important;border-inline:0!important}
 #mxCelebrityStage .celeb-buzz-viewport{mask-image:none!important;-webkit-mask-image:none!important}
 @media(max-width:760px){#mxCelebrityStage .celeb-buzz{width:var(--mx-ticker-width,calc(100% + 24px))}}
+
+
+/* Compact centered statistics capsule — no individual button chrome. */
+header #visitorStats>.mx-stat-capsule{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:0;
+ width:max-content;max-width:100%;min-width:0;min-height:31px;padding:0 2px;
+ border:1px solid #304d60;border-radius:999px;
+ background:linear-gradient(110deg,#12293a,#0d202f 55%,#102a2b);
+ box-shadow:inset 0 1px 0 #ffffff0c;
+ grid-column:1;grid-row:1;justify-self:center;
+}
+header #visitorStats>.mx-stat-capsule>.visitor-chip{
+ box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;
+ position:static!important;transform:none!important;gap:5px!important;
+ width:auto!important;min-width:0!important;max-width:100%;
+ height:29px!important;min-height:29px!important;padding:0 10px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;white-space:nowrap;flex:0 0 auto!important;margin:0!important;
+}
+header #visitorStats>.mx-stat-capsule>.visitor-chip.now{
+ position:relative!important;
+}
+header #visitorStats>.mx-stat-capsule>.visitor-chip.now::before{
+ content:""!important;display:block!important;position:absolute;left:0;top:7px;bottom:7px;width:1px;height:auto;background:#48657980;
+}
+header #visitorStats>.mx-stat-capsule .visitor-dot{display:none!important}
+header #visitorStats>.mx-stat-capsule .mx-stat-icon{
+ display:block!important;flex:0 0 14px;width:14px!important;height:14px!important;stroke:currentColor!important;
+ color:#e5b87d!important;opacity:1!important;filter:none!important;
+}
+header #visitorStats>.mx-stat-capsule .now .mx-stat-icon{color:#83d9b0!important}
+header #visitorStats>.mx-stat-capsule .visitor-label{
+ font:500 10px/1.1 Inter,ui-sans-serif,system-ui,sans-serif!important;
+ letter-spacing:0!important;color:#b6cad8!important;margin:0!important;
+}
+header #visitorStats>.mx-stat-capsule .visitor-chip>b{
+ font:650 12px/1.15 Inter,ui-sans-serif,system-ui,sans-serif!important;
+ font-variant-numeric:tabular-nums!important;letter-spacing:0!important;
+ color:#eaf3fa!important;min-width:0!important;margin:0!important;text-align:left!important;
+}
+header #visitorStats>.mx-stat-capsule .now>b{color:#9ce5bd!important}
+header #visitorStats>.mx-stat-capsule .mx-stat-est{
+ font:500 9px/1.1 Inter,ui-sans-serif,system-ui,sans-serif;
+ color:#a4c2b6;letter-spacing:0;
+}
+header #visitorStats:has(>.mx-stat-capsule)>.visitor-estimated{display:none!important}
+@media(min-width:651px){
+ .header .navbar:has(> #visitorStats)>#visitorStats:has(>.mx-stat-capsule),
+ .topbar .nav:has(> #visitorStats)>#visitorStats:has(>.mx-stat-capsule){
+  grid-template-columns:auto auto!important;grid-template-rows:auto!important;gap:0 10px!important;
+ }
+ header #visitorStats:has(>.mx-stat-capsule)>.mx-install-now{grid-column:2;grid-row:1}
+}
+@media(max-width:650px){
+ header #visitorStats>.mx-stat-capsule{grid-column:1/-1;grid-row:2;justify-self:center;margin:1px auto!important}
+ .header .navbar:has(> #visitorStats)>.navright,
+ .header .navbar:has(> #visitorStats)>.nav-actions{grid-row:3}
+}
+@media(max-width:360px){
+ header #visitorStats>.mx-stat-capsule>.visitor-chip{padding-inline:6px!important;gap:4px!important}
+ header #visitorStats>.mx-stat-capsule .mx-stat-icon{width:12px!important;height:12px!important;flex-basis:12px}
+ header #visitorStats>.mx-stat-capsule .visitor-label{font-size:9px!important}
+ header #visitorStats>.mx-stat-capsule .visitor-chip>b{font-size:11px!important}
+ header #visitorStats>.mx-stat-capsule .mx-stat-est{font-size:8px}
+}
