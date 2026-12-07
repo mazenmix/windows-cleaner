@@ -77,3 +77,61 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
   header #visitorStats{flex:0 0 100%!important;width:100%!important;justify-content:flex-start!important;margin:0!important}
   header #visitorStats>.visitor-chip{flex:1 1 auto!important}
 }
+
+
+/* Mobile header: brand/install, paired counters, then equal-width navigation. */
+@media(max-width:650px){
+  .header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:center;justify-content:stretch;gap:8px;
+  }
+  .header .navbar:has(> #visitorStats)>.brand,.topbar .nav:has(> #visitorStats)>.brand{
+    grid-column:1;grid-row:1;justify-self:start;min-width:0!important;
+  }
+  .header .navbar:has(> #visitorStats)>.brand strong{font-size:clamp(16px,4.1vw,22px);white-space:nowrap}
+  .header .navbar:has(> #visitorStats)>#visitorStats,.topbar .nav:has(> #visitorStats)>#visitorStats{
+    display:contents!important;
+  }
+  header #visitorStats>.mx-install-now{
+    grid-column:2;grid-row:1;justify-self:end;align-self:center;
+    height:34px;min-height:34px;
+  }
+  header #visitorStats>.visitor-chip{
+    grid-row:2;width:100%;min-width:0;justify-content:space-between;
+    height:34px;padding:0 9px;gap:5px;
+  }
+  header #visitorStats>.visitor-chip.today{grid-column:1}
+  header #visitorStats>.visitor-chip.now{grid-column:2}
+  header #visitorStats>.visitor-chip .visitor-label{font-size:9px;margin-right:auto}
+  header #visitorStats>.visitor-chip b{font-size:12px}
+  header #visitorStats>.visitor-estimated{
+    grid-column:1/-1;grid-row:3;justify-self:end;text-align:right;
+    margin:-5px 0 0!important;max-width:none!important;width:auto;
+    transform:none!important;font-size:8px!important;line-height:1!important;
+    letter-spacing:0!important;opacity:.7!important;overflow:visible!important;
+  }
+  .header .navbar:has(> #visitorStats)>.navright,
+  .header .navbar:has(> #visitorStats)>.nav-actions{
+    grid-column:1/-1;grid-row:4;display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:9px;
+    justify-content:stretch!important;
+  }
+  .header .navbar:has(> #visitorStats)>.navright>a,
+  .header .navbar:has(> #visitorStats)>.nav-actions>a,
+  .header .navbar:has(> #visitorStats)>.nav-actions>button{
+    width:100%!important;height:36px!important;min-height:36px!important;
+    min-width:0!important;justify-content:center;order:0;
+    padding:0 6px!important;font-size:11px;gap:5px;
+  }
+  .header .navbar:has(> #visitorStats)>.nav-actions>.refresh{grid-column:1/-1}
+  .topbar .nav:has(> #visitorStats)>.links{grid-column:1/-1;grid-row:4}
+  .topbar .nav:has(> #visitorStats)>.money-converter-mobile{grid-column:1/-1;grid-row:5;width:100%}
+  .topbar .nav:has(> #visitorStats)>.search{grid-column:1/-1;grid-row:6;width:100%}
+  .topbar .nav:has(> #visitorStats)>.live{grid-column:1/-1;grid-row:7;justify-self:end}
+  .topbar .nav:has(> #visitorStats)>.mx-global-typhoon-alert{grid-column:1/-1;grid-row:8}
+}
+@media(max-width:360px){
+  header #visitorStats>.visitor-chip{padding:0 6px;gap:4px}
+  header #visitorStats>.visitor-chip .visitor-label{font-size:8px}
+  header #visitorStats>.visitor-chip b{font-size:11px}
+}
