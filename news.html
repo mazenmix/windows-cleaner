@@ -45,4 +45,97 @@
 }
 @media(min-width:481px) and (max-width:650px){.topbar .nav:has(> #visitorStats)>.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:350px){.topbar .nav:has(> #visitorStats)>.links>a{font-size:9.5px}.topbar .nav:has(> #visitorStats)>.links>a .mx-news-nav-icon{width:13px;height:13px;flex-basis:13px}}
+</style><style id="mx-news-reading-layout">
+/* MX NEWS reading layout — keep all destinations and the separate Celebrity theme. */
+.topbar .nav:has(> #visitorStats){min-width:0;gap:8px 16px;padding-block:10px;grid-template-columns:minmax(0,1fr) auto}
+.topbar .nav:has(> #visitorStats)>.links{gap:7px;min-width:0;max-width:100%;padding-top:9px}
+.topbar .nav:has(> #visitorStats)>.links>a{flex:0 0 auto;min-height:36px}
+.topbar .nav:has(> #visitorStats)>.search{width:min(480px,100%)!important;border-radius:12px}
+.topbar .nav:has(> #visitorStats)>.search:focus-within{border-color:#65b6e3;box-shadow:0 0 0 2px #65b6e31c}
+.topbar .nav:has(> #visitorStats)>.live{color:#8fa6ba}
+.topbar .nav #clock{color:#8fa6ba;font-size:10px}
+.ticker-inner{height:40px;border-radius:11px}
+.ticker-label{font-weight:800;font-size:11px;padding-inline:14px}
+.categories{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;overflow-x:auto;overscroll-behavior-x:contain}
+.categories .cat{flex:0 0 auto}
+main.main{padding-top:12px}
+main.main .topgrid{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:14px}
+main.main .live-panel{grid-column:1/-1;padding:13px 15px}
+main.main #liveList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+main.main #liveList .live-row:nth-child(n+9){display:none}
+main.main #liveList .live-row{grid-template-columns:76px minmax(0,1fr);padding:9px 0;gap:8px;align-items:baseline}
+main.main #liveList .live-title{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+main.main #hero h1{font-size:clamp(25px,2.4vw,36px);line-height:1.13}
+main.main #hero p{line-height:1.5}
+main.main .small-story h3{font-size:14px;line-height:1.3}
+main.main .latest-panel{border-radius:15px;padding:14px}
+main.main .latest-head{margin-bottom:12px}
+main.main .latest-head h2{font-size:15px;letter-spacing:.15px}
+main.main .latest-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main.main .latest-featured{min-height:356px}
+main.main .latest-side-stack{grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+main.main .latest-side-card{min-height:172px}
+main.main .latest-rest-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+main.main .news-card{min-height:220px;border-radius:14px}
+main.main :is(.latest-featured,.latest-side-card,.news-card) h3{line-height:1.25}
+main.main .news-media .fallback{font-size:35px;top:18%;opacity:.55}
+main.main .latest-featured .news-media .fallback{top:20%}
+main.main :is(.latest-featured-arrow,.latest-side-arrow){width:32px;height:32px;font-size:20px}
+@media(min-width:651px) and (max-width:900px){
+ main.main .topgrid{grid-template-columns:1fr}
+ main.main .side-stack{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
+ main.main .latest-rest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .topbar{position:relative}
+ .topbar .nav:has(> #visitorStats){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 12px}
+ .topbar .nav:has(> #visitorStats)>.search{grid-row:4;grid-column:1/-1;width:100%!important;height:42px!important;min-height:42px}
+ .topbar .nav:has(> #visitorStats)>.links{grid-row:5;grid-column:1/-1;display:flex!important;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#345873 transparent;overscroll-behavior-x:contain;gap:6px;padding:2px 1px 5px;border-top:0}
+ .topbar .nav:has(> #visitorStats)>.links>a{flex:0 0 auto;width:auto!important;min-height:34px;padding:0 11px!important;font-size:11px;gap:5px}
+ .topbar .nav:has(> #visitorStats)>.links>a.active{order:-1}
+ .topbar .nav:has(> #visitorStats)>.links>a[href="./weather-now.html"]{order:0}
+ .topbar .nav:has(> #visitorStats)>.links>a[href="./daily-cost-watch.html"]{order:1}
+ .topbar .nav:has(> #visitorStats)>.links>a.money-converter-nav{order:2}
+ .topbar .nav:has(> #visitorStats)>.links>a[href="./"]{order:3}
+ .topbar .nav:has(> #visitorStats)>.links>a[href="./#forex"]{order:4}
+ .topbar .nav:has(> #visitorStats)>.live{grid-row:6;display:none}
+ .topbar .nav:has(> #visitorStats)>.mx-global-typhoon-alert:not([hidden]){grid-row:6}
+ .topbar .nav #visitorStats>.visitor-estimated{font-size:9px!important}
+ .ticker{padding:8px 12px 0}
+ .ticker-inner{height:34px}
+ .ticker-label{padding-inline:9px;font-size:9px;gap:5px}
+ .ticker-item{font-size:10px}
+ .categories{padding:7px 12px 3px}
+ .categories .cat{min-height:32px;padding:7px 12px}
+ main.main{padding:8px 12px 22px}
+ main.main .topgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ main.main #hero{min-height:255px}
+ main.main #hero .hero-content{padding:16px 28px 28px}
+ main.main #hero h1{font-size:clamp(20px,4.8vw,24px);line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:10px 0 7px}
+ main.main #hero p{font-size:12px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ main.main #hero .meta{font-size:9px;margin-top:10px}
+ main.main #hero .hero-nav{top:32%;width:28px;height:28px}
+ main.main .side-stack{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:8px}
+ main.main .small-story{grid-template-columns:90px minmax(0,1fr);min-height:95px}
+ main.main .small-story .thumb{height:auto}
+ main.main .small-story h3{font-size:13px;line-height:1.32}
+ main.main .live-panel{padding:11px 12px}
+ main.main #liveList{grid-template-columns:minmax(0,1fr)}
+ main.main #liveList .live-row:nth-child(n+7){display:none}
+ main.main #liveList .live-row{grid-template-columns:66px minmax(0,1fr);padding:8px 0}
+ main.main .latest-panel{padding:10px;border-radius:14px}
+ main.main .latest-showcase,main.main .latest-rest-grid,main.main .latest-side-stack{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px}
+ main.main .latest-featured,main.main .latest-side-card,main.main .news-card{min-height:0;height:auto;aspect-ratio:1.9/1;border-radius:12px}
+ main.main .latest-featured-body,main.main .latest-side-body,main.main .news-body{min-height:0;padding:12px 44px 12px 14px}
+ main.main .latest-featured h3,main.main .latest-side-card h3,main.main .news-card h3{font-size:15px;line-height:1.26;margin:6px 0 8px;max-width:100%;-webkit-line-clamp:3}
+ main.main .latest-featured p{font-size:11px;line-height:1.4;max-width:100%;margin-bottom:8px;-webkit-line-clamp:2}
+ main.main .latest-featured-meta,main.main .latest-side-meta{gap:5px;margin-bottom:4px}
+ main.main .latest-featured-meta .ago{font-size:10px}
+ main.main :is(.latest-featured-arrow,.latest-side-arrow){width:28px;height:28px;right:10px;bottom:10px;font-size:18px}
+ main.main .news-media .fallback{font-size:30px;top:12%}
+}
+@media(max-width:360px){
+ main.main .latest-featured,main.main .latest-side-card,main.main .news-card{aspect-ratio:1.55/1}
+ main.main #hero .hero-content{padding-inline:26px}
+}
 </style></head> <body> <header class="topbar"> <div class="nav"> <a class="brand" href="./"> <span class="logo"><img src="./assets/mx-logo-news.webp?v=20261006a" alt="MX"></span> <span class="brandcopy"><strong>NEWS</strong></span> </a> <nav class="links" aria-label="Main navigation"><a href="./"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M3 21h12M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M5 11h9m0 3h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0v-7l-3-3'/></svg><span>Fuel Prices &amp; Food</span></a><a href="./#forex"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3v18m4-14H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7'/></svg><span>FOREX</span></a><a href="./weather-now.html"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M12 3v2M5 6l2 2M3 13h2m14-7-2 2M12 6a5 5 0 0 1 4.7 3.3M7 19a4 4 0 1 1 .8-7.9 5 5 0 0 1 9.6 1.4A3.3 3.3 0 1 1 18 19Z'/></svg><span>Weather Now</span></a><a href="./daily-cost-watch.html"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='5' width='18' height='14' rx='3'/><path d='M21 10h-6a2 2 0 0 0 0 4h6m-5-2h.01'/></svg><span>Daily Cost</span></a><a href="https://mxmoney.pages.dev/" class="money-converter-nav"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d='M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4'/></svg><span>Money Converter</span></a><a href="/news" class="active" aria-current="page"><svg class="mx-news-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='4' width='16' height='16' rx='2'/><path d='M8 8h8M8 12h3m3 0h2M8 16h8'/></svg><span>NEWS</span></a></nav> <a class="money-converter-mobile" href="https://mxmoney.pages.dev/" aria-label="Money Converter">Money Converter <span aria-hidden="true">⇄</span></a> <div class="search"><span>⌕</span><input id="searchInput" placeholder="Search news..." autocomplete="off"></div> <div class="visitor-stats" id="visitorStats"><div class="visitor-chip today"><span class="visitor-dot purple"></span><span class="visitor-label">Visitors</span><b id="visitorsToday">210,000</b></div><div class="visitor-chip now"><span class="visitor-dot green"></span><span class="visitor-label">Online Now</span><b id="visitorsNow">15,000</b></div><span class="visitor-estimated">Estimated</span></div> <div class="live"><span class="dot" id="liveDot"></span><span><strong id="liveText">LIVE NOW</strong><small id="clock">Loading PHT…</small></span></div> </div> </header> <section class="ticker"> <div class="ticker-inner"> <div class="ticker-label"><span class="bolt">ϟ</span><span id="tickerLabel">LIVE NEWS</span></div> <div class="ticker-track"><div class="ticker-move" id="tickerMove" style="animation:none;-webkit-animation:none"><span class="ticker-item">Loading latest Philippine headlines…</span></div></div> <div class="ticker-age" id="tickerAge">checking…</div> </div> </section> <div class="categories" id="categories"> <button class="cat active" data-cat="All">All News</button> <button class="cat" data-cat="Celebrity">Celebrity</button> <button class="cat" data-cat="Breaking">Breaking</button> <button class="cat" data-cat="World">World</button> <button class="cat" data-cat="Metro Manila">Metro Manila</button> <button class="cat" data-cat="Weather">Weather</button> <button class="cat" data-cat="Earthquake">Earthquake</button> <button class="cat" data-cat="Crime">Crime</button> <button class="cat" data-cat="Business">Business</button> <button class="cat" data-cat="Transport">Transport</button> <button class="cat" data-cat="Politics">Politics</button> <button class="cat" data-cat="Sports">Sports</button> <button class="cat" data-cat="Health">Health</button> </div> <main class="main"> <section class="topgrid"> <a class="card hero skeleton" id="hero" href="#" target="_blank" rel="noopener"> <div class="hero-bg" id="heroBg"></div> <span class="hero-nav prev" id="heroPrev" role="button" tabindex="0" aria-label="Previous top story">‹</span> <span class="hero-nav next" id="heroNext" role="button" tabindex="0" aria-label="Next top story">›</span> <span class="hero-counter" id="heroCounter">1 / 1</span> <div class="hero-content" id="heroContent"> <div class="badges"><span class="badge" id="heroBadge">LIVE</span><span class="age-pill"><i></i><span id="heroAge">checking…</span></span></div> <h1 id="heroTitle">Loading the latest Philippine news…</h1> <p id="heroSummary">Checking trusted Philippine news sources.</p> <div class="meta"><span class="source" id="heroSource">LIVE</span><span id="heroPublished"></span><span class="open">›</span></div> </div> </a> <div class="side-stack" id="sideStack"></div> <section class="card live-panel"> <div class="section-head"><strong><span>●</span> LIVE UPDATES</strong><small id="viewAll" class="live-mini"><i class="live-mini-dot"></i>LIVE</small></div> <div class="live-list" id="liveList"><div class="live-row"><span class="live-time">checking</span><span class="live-title">Connecting to rapid feed…</span></div></div> </section> </section> <section class="lower"> <div class="latest-panel"> <div class="latest-head"><h2 id="latestTitle"><span>●</span> LATEST NEWS</h2><span class="count" id="resultCount">LAST 3 HOURS</span></div> <div class="latest-grid" id="latestGrid"></div> </div> </section> </main> <section id="mxCelebrityStage" hidden aria-label="Celebrity entertainment news"> <div class="celeb-buzz" id="mxCelebrityBuzz" aria-label="Latest Philippine celebrity headlines"> <div class="celeb-buzz-shine" aria-hidden="true"></div> <div class="celeb-buzz-title"><span class="celeb-buzz-star" aria-hidden="true">✦</span><span>Celebrity Buzz</span><span class="celeb-buzz-star other" aria-hidden="true">✧</span></div> <div class="celeb-buzz-viewport" id="mxCelebrityBuzzViewport" aria-label="Scrolling headlines"> <div class="celeb-buzz-strip" id="mxCelebrityBuzzStrip"><span class="celeb-buzz-wait">✦ &nbsp; Checking the latest Philippine celebrity headlines… &nbsp; ✧</span></div> </div> <span class="celeb-buzz-endstar" aria-hidden="true">✧</span> </div> <div class="celeb-feature-grid" id="mxCelebrityFeature"> <div class="celeb-placeholder"><strong>Preparing the spotlight ✦</strong>Checking the latest published entertainment stories…</div> </div> <div class="celeb-feed-grid" id="mxCelebrityGrid"></div> <div class="celeb-brand-footer" aria-label="MazenmiX">MazenmiX</div> </section> <script data-mx-protected="1" src="/assets/mx-f2db6f6ad8795369.js"></script> <script src="./assets/celebrity-news.js?v=20261008mobile1"></script> <script data-mx-protected="1" src="/assets/mx-c53a8dc174f9e745.js"></script> <script defer="defer" src="/assets/global-typhoon-alert.js?v=20261022b"></script><script defer="defer" src="/assets/header-alert-sizing.js?v=20261022c"></script><script defer src="/assets/shared-online-now.js?v=20261108-sync1"></script><script defer src="/assets/news-ticker-speed.js?v=20261108-sync1"></script><script id="mx-news-display-entities">(()=>{const map={amp:'&',quot:'"',apos:"'",lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',ndash:'–',mdash:'—',hellip:'…',nbsp:' ',lt:'<',gt:'>',bull:'•',middot:'·'};const decode=s=>{for(let i=0;i<2;i++){const next=s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(raw,k)=>{if(k[0]==='#'){const hex=k[1].toLowerCase()==='x';const n=parseInt(k.slice(hex?2:1),hex?16:10);return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):raw}return Object.prototype.hasOwnProperty.call(map,k.toLowerCase())?map[k.toLowerCase()]:raw});if(next===s)break;s=next}return s};function init(){const roots=document.querySelectorAll('.ticker,.main,#mxCelebrityStage');let pending=false;function update(){pending=false;for(const root of roots){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.includes('&')||n.parentElement?.closest('script,style'))continue;const v=decode(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}}function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}const observer=new MutationObserver(schedule);for(const root of roots)observer.observe(root,{childList:true,subtree:true,characterData:true});schedule()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();</script></body> </html> 
