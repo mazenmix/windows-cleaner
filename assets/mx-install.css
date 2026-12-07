@@ -175,3 +175,36 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
   header #visitorStats>.visitor-chip b{font-size:12px}
   .header .navbar:has(> #visitorStats)>.brand strong{font-size:17px}
 }
+
+
+/* Final navigation and mobile spacing polish. */
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a::before{content:"";display:inline-block;width:15px;height:15px;flex:0 0 15px;background:#8fd7f7;-webkit-mask:var(--mx-nav-icon) center/contain no-repeat;mask:var(--mx-nav-icon) center/contain no-repeat}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn::before{background:#fff}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a{gap:7px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a>span,.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.back>b{display:none!important}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./weather-now.html"]{--mx-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203v2m-7%201%201.5%201.5M3%2013h2m13-7-1.5%201.5M12%206a5%205%200%200%201%204.7%203.3M7%2019a4%204%200%201%201%20.8-7.9%205%205%200%200%201%209.6%201.4A3.3%203.3%200%201%201%2018%2019Z%27%2F%3E%3C%2Fsvg%3E")}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./daily-cost-watch.html"]{--mx-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M21%2010h-6a2%202%200%200%200%200%204h6m-5-2h.01%27%2F%3E%3C%2Fsvg%3E")}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="https://mxmoney.pages.dev/"]{--mx-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%208h16m-4-4%204%204-4%204M20%2016H4m4-4-4%204%204%204%27%2F%3E%3C%2Fsvg%3E")}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn{--mx-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2716%27%20height%3D%2716%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M8%208h8M8%2012h3m3%200h2M8%2016h8%27%2F%3E%3C%2Fsvg%3E")}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./index.html"]{--mx-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2021V5a2%202%200%200%201%202-2h7a2%202%200%200%201%202%202v16M3%2021h13M4%2011h11m0%203h2a2%202%200%200%201%202%202v2a1.5%201.5%200%200%200%203%200v-7l-3-3m3%203h-3V8%27%2F%3E%3C%2Fsvg%3E")}
+
+@media(max-width:650px){
+  .header .navbar:has(> #visitorStats)>.brand strong{font-size:clamp(18px,4.8vw,25px)}
+  header #visitorStats>.visitor-chip{justify-content:center;gap:6px}
+  header #visitorStats>.visitor-chip .visitor-label{margin-right:0;font-size:10px}
+  header #visitorStats>.visitor-chip b{margin-left:2px}
+  header #visitorStats>.visitor-estimated{
+    grid-column:1/-1;grid-row:3;justify-self:end;align-self:center;
+    transform:none!important;margin:-5px 4px -4px 0!important;
+    background:transparent;font-size:9px!important;line-height:1!important;
+  }
+  .header .navbar:has(> #visitorStats)>.navright,.header .navbar:has(> #visitorStats)>.nav-actions,
+  .topbar .nav:has(> #visitorStats)>.links{grid-row:4}
+  .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a{gap:6px}
+  .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a::before{width:14px;height:14px;flex-basis:14px}
+}
+@media(max-width:360px){
+  header #visitorStats>.visitor-chip{gap:4px}
+  header #visitorStats>.visitor-chip .visitor-label{font-size:8.5px}
+  .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a{font-size:10px;gap:4px}
+}
