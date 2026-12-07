@@ -234,3 +234,54 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
  .header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){padding-inline:12px}
  .header .navbar:has(> #visitorStats)>.brand strong{font-size:clamp(18px,4.8vw,25px)}
 }
+
+
+/* MX Glass navigation — shared desktop tiles and compact mobile controls. */
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{
+ --mx-accent:#91cde9;
+ box-sizing:border-box;display:flex!important;align-items:center;justify-content:center!important;
+ flex-direction:column;gap:6px!important;flex:0 0 auto;
+ width:148px!important;height:68px!important;min-height:68px!important;max-width:100%;
+ padding:8px 10px!important;border:1px solid #29475d!important;border-radius:13px!important;
+ background:linear-gradient(155deg,#142b3c 0%,#0b1c2c 75%)!important;
+ color:#edf5fc!important;font-size:11.5px!important;font-weight:650!important;line-height:1.2;
+ letter-spacing:.05px;text-shadow:none!important;text-decoration:none;
+ box-shadow:inset 0 1px 0 #ffffff0b,0 4px 12px #0000001a!important;
+ transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a::before{content:none!important;display:none!important}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a>svg.mx-nav-vector,.topbar .nav:has(> #visitorStats)>.links>a>svg.mx-news-nav-icon{
+ width:23px!important;height:23px!important;flex:0 0 23px!important;
+ color:var(--mx-accent)!important;stroke:var(--mx-accent)!important;opacity:1!important;
+ filter:none!important;display:block!important;stroke-width:1.8;
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./weather-now.html"],.topbar .nav:has(> #visitorStats)>.links>a[href="./weather-now.html"]{--mx-accent:#71d5ff}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./daily-cost-watch.html"],.topbar .nav:has(> #visitorStats)>.links>a[href="./daily-cost-watch.html"]{--mx-accent:#8ce5ba}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="https://mxmoney.pages.dev/"],.topbar .nav:has(> #visitorStats)>.links>a[href="https://mxmoney.pages.dev/"]{--mx-accent:#b5a4ff}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./index.html"],.topbar .nav:has(> #visitorStats)>.links>a[href="./"]{--mx-accent:#8bc8ff}
+.topbar .nav:has(> #visitorStats)>.links>a[href="./#forex"]{--mx-accent:#f3d17d}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn,.topbar .nav:has(> #visitorStats)>.links>a.active{
+ --mx-accent:#ffad60;
+ background:linear-gradient(150deg,#34251e,#1e1a19)!important;
+ border-color:#8e542f!important;color:#fff0df!important;
+ box-shadow:inset 0 1px 0 #ffbf7220,0 4px 12px #0000001a!important;
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a:focus-visible,.topbar .nav:has(> #visitorStats)>.links>a:focus-visible{outline:2px solid var(--mx-accent);outline-offset:2px}
+@media(hover:hover){
+ .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a:hover,.topbar .nav:has(> #visitorStats)>.links>a:hover{
+  transform:translateY(-2px);
+  border-color:var(--mx-accent)!important;
+  box-shadow:0 5px 17px color-mix(in srgb,var(--mx-accent) 15%,transparent),inset 0 1px 0 #ffffff12!important;
+ }
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a:active,.topbar .nav:has(> #visitorStats)>.links>a:active{transform:scale(.97)}
+@media(max-width:650px){
+ .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{flex-direction:row;gap:7px!important;height:44px!important;min-height:44px!important;padding:0 9px!important;font-size:11px!important;border-radius:12px!important}
+ .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a{width:100%!important}
+ .topbar .nav:has(> #visitorStats)>.links>a{width:auto!important;max-width:none;flex:0 0 auto}
+ .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a>svg.mx-nav-vector,.topbar .nav:has(> #visitorStats)>.links>a>svg.mx-news-nav-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
+}
+@media(max-width:360px){
+ .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{font-size:10px!important;gap:5px!important;padding-inline:6px!important}
+}
+@media(prefers-reduced-motion:reduce){.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{transition:none!important;transform:none!important}}
