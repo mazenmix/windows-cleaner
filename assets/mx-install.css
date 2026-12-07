@@ -208,3 +208,29 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
   header #visitorStats>.visitor-chip .visitor-label{font-size:8.5px}
   .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a{font-size:10px;gap:4px}
 }
+
+
+/* Shared navigation system: consistent alignment, ordering and icon contrast. */
+.header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){max-width:1460px;padding-inline:34px}
+.header .navbar:has(> #visitorStats)>.brand strong{font-size:22px;font-weight:900;line-height:1;color:#ff9f2e;letter-spacing:-.4px}
+.header .navbar:has(> #visitorStats)>.brand .brandcopy>span,
+.header .navbar:has(> #visitorStats)>.brand>span:not(.brandcopy):not(.mx-global-brand-text){font-size:10px;line-height:1.1}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a::before{
+  background-color:#a4e4ff!important;opacity:1!important;filter:none!important;
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn{
+  background:linear-gradient(180deg,#ff852e,#ed5916)!important;border-color:#ff8b4d!important;color:white!important;
+}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn::before{background-color:white!important}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./index.html"]{order:0}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./weather-now.html"]{order:1}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="./daily-cost-watch.html"]{order:2}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a[href="https://mxmoney.pages.dev/"]{order:3}
+.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a.news-main-btn{order:4}
+.header .navbar:has(> #visitorStats)>.nav-actions>#refreshAll{display:none!important}
+.header .navbar:has(> #visitorStats)>.nav-actions>#refreshWeather{order:5}
+@media(max-width:950px){.header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){padding-inline:16px}}
+@media(max-width:650px){
+ .header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){padding-inline:12px}
+ .header .navbar:has(> #visitorStats)>.brand strong{font-size:clamp(18px,4.8vw,25px)}
+}
