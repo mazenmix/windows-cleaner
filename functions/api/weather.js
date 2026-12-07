@@ -58,7 +58,7 @@ function dailySeries(obj,prefix){
  const len=Math.max(...keys.map(k=>Array.isArray(d[k])?d[k].length:0));
  const out=[];
  for(let i=0;i<len;i++){
-  const vals=keys.map(k=>Number(d[k]?.[i])).filter(Number.isFinite);
+  const vals=keys.map(k=>d[k]?.[i]).filter(Number.isFinite);
   out.push(vals.length?avg(vals):null);
  }
  return out;
@@ -79,7 +79,7 @@ function groupOutlook(seasonal){
    temp_mean:round(avg(temp.slice(s,e)),1),
    temp_max:round(avg(tmax.slice(s,e)),1),
    temp_min:round(avg(tmin.slice(s,e)),1),
-   rain_total:round(sum(rain.slice(s,e)),1),
+   rain_total:rain.slice(s,e).every(Number.isFinite)&&rain.slice(s,e).length===e-s?round(sum(rain.slice(s,e)),1):null,
    wind_max:round(max(wind.slice(s,e)),0)
   });
  }
