@@ -1,40 +1,54 @@
 {
+  "published_fallbacks": {
+    "Petron Gasul": {
+      "price": 1430,
+      "published_at": "2026-12-01T00:00:00+08:00",
+      "source": "FuelPrice.ph · Philippines average",
+      "source_url": "https://www.fuelprice.ph/lpg-price-philippines"
+    },
+    "Phoenix LPG": {
+      "price": 1345,
+      "published_at": "2026-12-01T00:00:00+08:00",
+      "source": "FuelPrice.ph · Philippines average",
+      "source_url": "https://www.fuelprice.ph/lpg-price-philippines"
+    }
+  },
   "provider": "DOE Philippines + official brand ordering",
   "source_url": "https://doe.gov.ph/data-and-prices/lpg-monitor",
   "tank_kg": 11,
-  "rendered_at": "2026-12-07T08:14:40.675821Z",
-  "checked_at": "2026-12-07T08:14:40.675821Z",
-  "verified_at": "2026-12-07T08:14:40.675821Z",
+  "rendered_at": "2026-12-07T21:56:23.821770Z",
+  "checked_at": "2026-12-07T21:56:23.821770Z",
+  "verified_at": "2026-12-07T21:56:23.821770Z",
   "last_verified_at_by_brand": {
-    "Regasco": "2026-12-07T08:14:40.675821Z",
-    "Solane": "2026-12-07T08:14:40.675821Z",
-    "Petron Gasul": "2026-12-06T23:23:51.688447Z",
+    "Regasco": "2026-12-07T21:56:23.821770Z",
+    "Solane": "2026-12-07T21:56:23.821770Z",
+    "Petron Gasul": "2026-12-07T21:56:23.821770Z",
     "SL Gas": null,
     "Phoenix LPG": null,
     "Total Gas": null
   },
-  "verified_brand_count": 2,
+  "verified_brand_count": 3,
   "carried_forward_brands": [
-    "Petron Gasul",
     "SL Gas",
     "Phoenix LPG",
     "Total Gas"
   ],
-  "doe_ncr_page": null,
-  "doe_document": null,
-  "doe_document_label": null,
+  "doe_ncr_page": "https://doe.gov.ph/data-and-prices/lpg-monitor/ncr-lpg-prices",
+  "doe_document": "https://d24qbtp4vooyzi.cloudfront.net/api/media/file/NCR%203-10%20November%202026%20LPG%20Price%20Monitoring.pdf?prefix=dev%2Fmedia",
+  "doe_document_label": "November 3 to 10",
   "official_sources": {
     "Regasco": "https://www.regascoexpress.com/Product/GetProductsBySubCategory?categoryName=11+Kg+Regasco",
     "Solane": "https://order.solane.com.ph/landing",
     "DOE": "https://doe.gov.ph/data-and-prices/lpg-monitor"
   },
   "verified": {
-    "Regasco": "Regasco official ordering",
-    "Solane": "Solane official ordering"
+    "Petron Gasul": "DOE NCR monitored median",
+    "Solane": "Solane official ordering",
+    "Regasco": "Regasco official ordering"
   },
   "price_accuracy": "Current source readings only for brands in verified; other prices are carried-forward references",
   "warnings": [
-    "DOE: HTTPSConnectionPool(host='doe.gov.ph', port=443): Read timed out. (read timeout=25)"
+    "FuelPrice: FuelPrice brand readings unavailable"
   ],
   "lpg": [
     {
@@ -61,19 +75,5 @@
       "name": "Total Gas",
       "price": 1636
     }
-  ],
-  "published_fallbacks": {
-    "Petron Gasul": {
-      "price": 1430,
-      "published_at": "2026-12-01T00:00:00+08:00",
-      "source": "FuelPrice.ph · Philippines average",
-      "source_url": "https://www.fuelprice.ph/lpg-price-philippines"
-    },
-    "Phoenix LPG": {
-      "price": 1345,
-      "published_at": "2026-12-01T00:00:00+08:00",
-      "source": "FuelPrice.ph · Philippines average",
-      "source_url": "https://www.fuelprice.ph/lpg-price-philippines"
-    }
-  }
+  ]
 }
