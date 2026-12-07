@@ -1,1 +1,47 @@
 #visitorStats .mx-install-now{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:0 0 auto;min-height:30px;padding:5px 10px;border:1px solid #3a85bf;border-radius:9px;background:linear-gradient(145deg,#183951,#102638);color:#e2f4ff;box-shadow:0 0 10px #3a85bf26;font:inherit;font-size:11px;font-weight:700;cursor:pointer}#visitorStats .mx-install-now:hover{border-color:#83d4ff;box-shadow:0 0 12px #4baeff55}#visitorStats .mx-install-now[hidden]{display:none!important}#visitorStats:has(.mx-install-now:not([hidden])){flex-wrap:wrap}#visitorStats .mx-install-now:focus-visible{outline:2px solid #83d4ff;outline-offset:2px}.mx-install-help{max-width:min(360px,85vw);border:1px solid #3a85bf;border-radius:14px;padding:18px;background:#102638;color:#e2f4ff;font:14px system-ui;box-shadow:0 10px 40px #0009}.mx-install-help::backdrop{background:#0008}.mx-install-help button{display:block;margin:16px 0 0 auto;border:1px solid #3a85bf;border-radius:8px;background:#183951;color:#fff;padding:8px 16px;cursor:pointer}@media(max-width:520px){#visitorStats .mx-install-now{min-height:32px;justify-self:start}#visitorStats:has(.mx-install-now:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Responsive header: keep counters and install button in normal document flow. */
+.header:has(.navbar > #visitorStats),.topbar:has(.nav > #visitorStats){height:auto!important}
+.header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){
+  height:auto!important;min-height:64px;flex-wrap:wrap;align-items:center;
+  gap:10px 16px;padding-top:10px;padding-bottom:10px;
+}
+.header .navbar:has(> #visitorStats)>.brand{
+  order:1;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  max-width:100%;margin:0!important;position:relative!important;inset:auto!important;
+}
+.header .navbar:has(> #visitorStats)>.brand strong{white-space:nowrap}
+.header .navbar:has(> #visitorStats)>.navright,
+.header .navbar:has(> #visitorStats)>.nav-actions{
+  order:3;flex:1 1 auto;min-width:0;max-width:100%;width:auto;
+  margin-left:auto;justify-content:flex-end;flex-wrap:wrap;
+}
+header #visitorStats{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:grid!important;grid-template-columns:max-content max-content!important;
+  grid-auto-rows:auto;align-items:center;justify-content:start!important;
+  flex:0 0 auto!important;width:max-content!important;max-width:100%;min-width:0!important;
+  gap:6px 8px!important;margin:0!important;
+}
+.header .navbar>#visitorStats{order:2}
+header #visitorStats>.visitor-chip{position:static!important;transform:none!important;min-width:0;flex:none;justify-content:center;white-space:nowrap}
+header #visitorStats>.visitor-chip.today{grid-column:1;grid-row:1}
+header #visitorStats>.visitor-chip.now{grid-column:2;grid-row:1}
+header #visitorStats>.mx-install-now{grid-column:1;grid-row:2;justify-self:start;align-self:center;margin:0!important}
+header #visitorStats>.visitor-estimated{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+.topbar .nav:has(> #visitorStats)>.brand{flex-shrink:0;min-width:0}
+@media(max-width:1200px){
+  .header .navbar:has(> #visitorStats)>.navright,
+  .header .navbar:has(> #visitorStats)>.nav-actions{flex:1 1 100%;width:100%;margin-left:0;justify-content:flex-start}
+  .header .navbar>#visitorStats{margin-left:auto!important}
+}
+@media(max-width:650px){
+  .header .navbar:has(> #visitorStats)>.brand{flex-basis:100%!important}
+  header #visitorStats,.header .navbar>#visitorStats{
+    flex:1 1 100%!important;width:100%!important;margin:0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  header #visitorStats>.visitor-chip{width:100%;padding-inline:6px}
+  .header .navbar:has(> #visitorStats)>.navright,
+  .header .navbar:has(> #visitorStats)>.nav-actions{flex-basis:100%;width:100%}
+}
