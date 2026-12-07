@@ -285,3 +285,77 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
  .header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{font-size:10px!important;gap:5px!important;padding-inline:6px!important}
 }
 @media(prefers-reduced-motion:reduce){.header .navbar:has(> #visitorStats) :is(.navright,.nav-actions)>a,.topbar .nav:has(> #visitorStats)>.links>a{transition:none!important;transform:none!important}}
+
+
+/* MX Glass statistics and installation controls. */
+header #visitorStats>.visitor-chip,header #visitorStats>.mx-install-now{
+ box-sizing:border-box;border-radius:12px!important;border:1px solid #29475d!important;
+ background:linear-gradient(155deg,#142b3c,#0b1c2c 78%)!important;
+ box-shadow:inset 0 1px 0 #ffffff0b,0 3px 10px #00000018!important;
+ height:52px!important;min-height:52px!important;
+ font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header #visitorStats>.visitor-chip{
+ --mx-stat-accent:#ffad60;
+ display:grid!important;grid-template-columns:22px minmax(0,1fr) 7px;
+ grid-template-rows:auto auto;grid-template-areas:"icon label dot" "icon count count";
+ align-content:center;align-items:center;column-gap:7px;row-gap:3px;
+ padding:7px 10px!important;min-width:0!important;justify-content:stretch!important;
+}
+header #visitorStats>.visitor-chip.now{--mx-stat-accent:#8ce5ba}
+header #visitorStats>.visitor-chip>.mx-stat-icon{
+ grid-area:icon;width:21px;height:21px;display:block;align-self:center;
+ color:var(--mx-stat-accent);stroke:currentColor;flex:none;
+}
+header #visitorStats>.visitor-chip>.visitor-label{
+ grid-area:label;font-size:10px!important;font-weight:600!important;line-height:1.15;
+ color:#b1c7d8!important;letter-spacing:0!important;margin:0!important;text-align:left;white-space:nowrap;
+}
+header #visitorStats>.visitor-chip>b{
+ grid-area:count;font-size:16px!important;line-height:1.05;font-weight:750!important;
+ letter-spacing:.15px;color:#f2f7fc!important;font-variant-numeric:tabular-nums;
+ margin:0!important;min-width:0!important;text-align:left!important;white-space:nowrap;
+}
+header #visitorStats>.visitor-chip>.visitor-dot{
+ grid-area:dot;width:6px!important;height:6px!important;border-radius:50%;
+ background:var(--mx-stat-accent)!important;box-shadow:0 0 7px var(--mx-stat-accent)!important;
+ justify-self:end;align-self:center;
+}
+header #visitorStats>.mx-install-now{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:0 12px!important;border-color:#3b6480!important;color:#e5f3ff!important;
+ font-size:11px!important;font-weight:650!important;
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+header #visitorStats>.mx-install-now::after{order:-1;background:#89ceff!important;width:17px;height:17px;flex-basis:17px;opacity:1}
+header #visitorStats>.mx-install-now[hidden]{display:none!important}
+header #visitorStats>.mx-install-now:focus-visible{outline:2px solid #89ceff;outline-offset:2px}
+@media(hover:hover){header #visitorStats>.mx-install-now:hover{transform:translateY(-1px);border-color:#89ceff!important;box-shadow:0 4px 16px #70bfff24!important}}
+header #visitorStats>.mx-install-now:active{transform:scale(.97)}
+header #visitorStats>.visitor-estimated{
+ font-size:10px!important;font-weight:500!important;line-height:1.25!important;
+ letter-spacing:0!important;color:#a0b6c9!important;opacity:1!important;
+ transform:none!important;max-width:none!important;overflow:visible!important;
+ white-space:nowrap!important;text-align:right!important;
+}
+@media(min-width:651px){
+ .header .navbar:has(> #visitorStats)>#visitorStats,.topbar .nav:has(> #visitorStats)>#visitorStats{
+  display:grid!important;grid-template-columns:repeat(2,minmax(125px,auto)) auto;gap:3px 8px!important;
+  align-items:center;justify-content:end!important;
+ }
+ header #visitorStats>.visitor-chip.today{grid-column:1;grid-row:1}
+ header #visitorStats>.visitor-chip.now{grid-column:2;grid-row:1}
+ header #visitorStats>.mx-install-now{grid-column:3;grid-row:1}
+ header #visitorStats>.visitor-estimated{grid-column:1/-1;grid-row:2;justify-self:end;margin:0!important}
+}
+@media(max-width:650px){
+ header #visitorStats>.visitor-chip{width:100%;height:49px!important;min-height:49px!important}
+ header #visitorStats>.mx-install-now{height:38px!important;min-height:38px!important}
+ header #visitorStats>.visitor-estimated{font-size:10px!important;margin:-4px 4px -2px 0!important}
+}
+@media(max-width:360px){
+ header #visitorStats>.visitor-chip{grid-template-columns:17px minmax(0,1fr) 6px;padding-inline:7px!important;column-gap:5px}
+ header #visitorStats>.visitor-chip>.mx-stat-icon{width:17px;height:17px}
+ header #visitorStats>.visitor-chip>b{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){header #visitorStats>.mx-install-now{transition:none!important;transform:none!important}}
