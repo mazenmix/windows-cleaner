@@ -1,0 +1,30 @@
+/* MX Glass dropdowns, based on MX Radio's searchable directory menus. */
+select.mx-select-native{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;clip-path:inset(50%)!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+button.mx-select-trigger{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;width:100%;min-height:42px;padding:9px 12px;border:1px solid #34566e;border-radius:12px;background:linear-gradient(155deg,#142c3e,#0b1e2e);color:#e8f3fc;font:inherit;font-size:13px;font-weight:550;text-align:left;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff0b;transition:border-color .18s,box-shadow .18s}
+button.mx-select-trigger .mx-select-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.mx-select-trigger svg{width:17px;height:17px;flex:none;color:#a1c9e4;transition:transform .18s}
+button.mx-select-trigger[aria-expanded=true]{border-color:#84cfff;box-shadow:0 0 0 3px #84cfff16}
+button.mx-select-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+button.mx-select-trigger:focus-visible{outline:2px solid #84cfff;outline-offset:2px}
+button.mx-select-trigger:disabled{opacity:.55;cursor:not-allowed}
+#weatherHero button.mx-select-trigger{margin-top:10px;min-height:46px;font-size:14px}
+.mx-select-popover{box-sizing:border-box;position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:6px;padding:7px;overflow:hidden;border:1px solid #3b6079;border-radius:14px;color:#eaf4fc;background:linear-gradient(155deg,#152d40,#0a1d2d);box-shadow:0 15px 44px #0009;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;animation:mxSelectIn .15s ease-out}
+.mx-select-popover[hidden]{display:none!important}
+@keyframes mxSelectIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.mx-select-search{display:flex;align-items:center;gap:8px;flex:none;padding:0 10px;min-height:40px;border:1px solid #34566e;border-radius:10px;background:#091d2c;color:#9dc7e3}
+.mx-select-search:focus-within{border-color:#84cfff}
+.mx-select-search svg{width:17px;height:17px;flex:none}
+.mx-select-search input{box-sizing:border-box;width:100%;min-width:0;padding:10px 0;background:transparent;border:0;outline:0;color:#ecf5fd;font:inherit;font-size:14px}
+.mx-select-search input::placeholder{color:#91acbf}
+.mx-select-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#41637a transparent;-webkit-overflow-scrolling:touch}
+.mx-select-group{padding:11px 9px 5px;font-size:10px;font-weight:650;letter-spacing:.25px;color:#9fbcd0;overflow-wrap:anywhere}
+.mx-select-option{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:39px;padding:9px;border:0;border-radius:9px;background:transparent;color:#e4eff9;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.mx-select-option span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mx-select-option svg{width:17px;height:17px;flex:none;visibility:hidden;color:#86dbff}
+.mx-select-option[aria-selected=true]{background:#193c50;color:#91dbff;font-weight:650}
+.mx-select-option[aria-selected=true] svg{visibility:visible}
+.mx-select-option:focus,.mx-select-option:hover{background:#204458;outline:none}
+.mx-select-option:disabled{opacity:.45;cursor:default}
+.mx-select-empty{padding:15px 10px;color:#a3bdcf}
+@media(max-width:740px){.mx-select-search input{font-size:16px}.mx-select-option{min-height:44px}#weatherHero button.mx-select-trigger{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.mx-select-popover,button.mx-select-trigger,button.mx-select-trigger svg{animation:none;transition:none}}
