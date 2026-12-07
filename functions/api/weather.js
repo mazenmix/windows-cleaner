@@ -1,5 +1,8 @@
 const TTL=60;
-const LAST_GOOD_TTL=2592000;
+const LAST_GOOD_TTL=7200;
+const phtDay=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+const phtTime=value=>Date.parse(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value)?value+'+08:00':value);
+function usableForecast(data){const f=data?.forecast,t=phtTime(f?.current?.time),age=Date.now()-t;return data?.ok===true&&Number.isFinite(t)&&age>=-3600000&&age<=7200000&&f?.daily?.time?.[0]===phtDay()&&Array.isArray(f?.hourly?.time)&&f.hourly.time.some(x=>phtTime(x)>=Date.now());}
 const PAGASA_TC="https://bagong.pagasa.dost.gov.ph/tropical-cyclone-bulletin-iframe";
 const PAGASA_THREAT="https://www.pagasa.dost.gov.ph/tropical-cyclone/tc-threat-potential-forecast";
 const PAGASA_FLOOD="https://www.pagasa.dost.gov.ph/flood";
@@ -116,7 +119,7 @@ function parseS2S(text){
 }
 function localRisks(f){
  const h=f?.hourly||{},d=f?.daily||{};
- const now=Date.now(),times=(h.time||[]).map(x=>Date.parse(x));
+ const now=Date.now(),times=(h.time||[]).map(phtTime);
  const idx=times.findIndex(t=>t>=now-3600000); const s=idx<0?0:idx;
  const p24=(h.precipitation||[]).slice(s,s+24), p72=(h.precipitation||[]).slice(s,s+72);
  const prob24=(h.precipitation_probability||[]).slice(s,s+24);
@@ -158,7 +161,7 @@ async function weatherData(context,lat,lon,name){
  const base="latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lon)+"&timezone=Asia%2FManila";
  const forecastUrl="https://api.open-meteo.com/v1/forecast?"+base+
  "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,weather_code,cloud_cover,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m"+
- "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,rain,showers,weather_code,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cape"+
+ "&hourly=is_day,temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,rain,showers,weather_code,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cape"+
  "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,precipitation_sum,rain_sum,showers_sum,precipitation_hours,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant"+
  "&forecast_days=16";
  const seasonalUrl="https://seasonal-api.open-meteo.com/v1/seasonal?"+base+
@@ -178,7 +181,7 @@ async function weatherData(context,lat,lon,name){
   ok:true,location:{name:name||"Selected Area",latitude:Number(lat),longitude:Number(lon),timezone:"Asia/Manila"},
   checked_at:new Date().toISOString(),
   forecast,
-  outlook46:seasonR.status==="fulfilled"?groupOutlook(seasonR.value):[],
+  outlook46:seasonR.status==="fulfilled"?groupOutlook(seasonR.value).filter(w=>w.start>=phtDay()):[],
   risks:localRisks(forecast),
   pagasa:{
    cyclone:tcR.status==="fulfilled"?parseCyclone(tcR.value):{active:null,status:"PAGASA unavailable",summary:"Unable to fetch cyclone bulletin."},
@@ -211,13 +214,14 @@ export async function onRequestGet(context){
 
  const cache=caches.default;
  const suffix="?lat="+lat.toFixed(3)+"&lon="+lon.toFixed(3)+"&name="+encodeURIComponent(name);
- const freshKey=new Request(u.origin+"/api/weather-cache-v3"+suffix);
- const lkgKey=new Request(u.origin+"/api/weather-last-good-v1"+suffix);
+ const freshKey=new Request(u.origin+"/api/weather-cache-v4"+suffix);
+ const lkgKey=new Request(u.origin+"/api/weather-last-good-v2"+suffix);
  if(u.searchParams.get("force")!=="1"){
-  const hit=await cache.match(freshKey);if(hit)return hit;
+  const hit=await cache.match(freshKey);if(hit){try{if(usableForecast(await hit.clone().json()))return hit;}catch{}}
  }
  try{
   const data=await weatherData(context,lat,lon,name);
+  if(!usableForecast(data))throw new Error('Forecast timestamps are outdated or invalid');
   const out=json(data,200,TTL);
   const keep=json(data,200,LAST_GOOD_TTL);
   context.waitUntil(Promise.all([cache.put(freshKey,out.clone()),cache.put(lkgKey,keep.clone())]));
@@ -227,8 +231,8 @@ export async function onRequestGet(context){
   if(last){
    try{
     const j=await last.clone().json();
-    if(j&&j.ok){
-     return json({...j,ok:true,live:false,stale:true,last_verified:true,checked_at:new Date().toISOString(),note:"Live weather source temporarily unavailable — last verified weather data kept.",error:String(e)},200,60);
+    if(usableForecast(j)){
+     return json({...j,ok:true,live:false,stale:true,last_verified:true,last_attempt_at:new Date().toISOString(),note:"Live weather source temporarily unavailable — recent verified forecast retained.",error:String(e)},200,60);
     }
    }catch{}
   }
