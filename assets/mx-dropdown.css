@@ -28,3 +28,5 @@ button.mx-select-trigger:disabled{opacity:.55;cursor:not-allowed}
 .mx-select-empty{padding:15px 10px;color:#a3bdcf}
 @media(max-width:740px){.mx-select-search input{font-size:16px}.mx-select-option{min-height:44px}#weatherHero button.mx-select-trigger{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.mx-select-popover,button.mx-select-trigger,button.mx-select-trigger svg{animation:none;transition:none}}
+
+.mx-select-search[hidden]{display:none!important}
