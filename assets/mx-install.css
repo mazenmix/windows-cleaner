@@ -135,3 +135,43 @@ header #visitorStats>.visitor-estimated{order:4;width:auto;flex:0 0 auto;margin:
   header #visitorStats>.visitor-chip .visitor-label{font-size:8px}
   header #visitorStats>.visitor-chip b{font-size:11px}
 }
+
+
+/* Mobile visual refinement — preserve the desktop header and the existing palette. */
+@media(max-width:650px){
+  .header .navbar:has(> #visitorStats),.topbar .nav:has(> #visitorStats){
+    padding-inline:12px;gap:8px;
+  }
+  .header .navbar:has(> #visitorStats)>.brand strong{
+    font-size:clamp(17px,4.5vw,24px);
+  }
+  header #visitorStats>.mx-install-now,
+  header #visitorStats>.visitor-chip{
+    height:36px;min-height:36px;
+  }
+  header #visitorStats>.visitor-chip b{
+    font-size:13px;font-weight:850;
+  }
+  header #visitorStats>.visitor-estimated{
+    grid-row:3;grid-column:2;align-self:start;justify-self:end;
+    z-index:2;position:relative;pointer-events:none;
+    margin:0 8px 0 0!important;padding:0 4px;
+    transform:translateY(-50%)!important;
+    background:#071725;color:#9bb4c8!important;opacity:1!important;
+    font-size:8px!important;line-height:1.15!important;
+  }
+  .header .navbar:has(> #visitorStats)>.navright,
+  .header .navbar:has(> #visitorStats)>.nav-actions,
+  .topbar .nav:has(> #visitorStats)>.links{grid-row:3}
+  .header .navbar:has(> #visitorStats)>.navright>a,
+  .header .navbar:has(> #visitorStats)>.nav-actions>a,
+  .header .navbar:has(> #visitorStats)>.nav-actions>button{
+    border-width:1px;font-weight:800;
+  }
+  .topbar .nav:has(> #visitorStats)>.links{min-height:10px}
+  .topbar .nav:has(> #visitorStats):not(:has(>.links:not([hidden])))>#visitorStats>.visitor-estimated{margin-right:0!important}
+}
+@media(max-width:360px){
+  header #visitorStats>.visitor-chip b{font-size:12px}
+  .header .navbar:has(> #visitorStats)>.brand strong{font-size:17px}
+}
