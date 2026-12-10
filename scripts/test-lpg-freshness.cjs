@@ -17,7 +17,7 @@ assert.deepEqual(mirror.brands.map(x=>x.price),[1229,1266,1291,1319,1334,1636]);
    const ctx=await browser.newContext({viewport:{width,height:850}});
    let revision=0;
    await ctx.route('**/api/lpg-live?*',route=>{
-    const rows=structuredClone(mirror.brands);
+    const rows=structuredClone(mirror.brands).map(row=>({...row,current:true,last_verified_at:new Date().toISOString(),source:'Verified test source'}));
     if(revision){rows[0].price=1600;rows[2].price=1477}
     return route.fulfill({status:200,contentType:'application/json',
      body:JSON.stringify({ok:true,tank_kg:11,brands:rows})});
@@ -25,31 +25,31 @@ assert.deepEqual(mirror.brands.map(x=>x.price),[1229,1266,1291,1319,1334,1636]);
    const page=await ctx.newPage();
    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:25000});
    await page.waitForFunction(()=>{
-    const cards=[...document.querySelectorAll('#lpgGrid .lpg-card')];
-    const row=cards.find(x=>x.querySelector('.lpg-name')?.textContent?.includes('Regasco'));
+    const cards=[...document.querySelectorAll('#mxLpgRows .lpg-card')];
+    const row=cards.find(x=>x.querySelector('.mx-lpg-copy strong')?.textContent?.includes('Regasco'));
     return row?.querySelector('.lpg-price')?.textContent.replace(/[^0-9]/g,'')==='1229';
    },null,{timeout:15000});
-   const prices=await page.locator('#lpgGrid .lpg-card').evaluateAll(cards=>cards.map(c=>({
-     name:c.querySelector('.lpg-name')?.textContent?.trim(),
+   const prices=await page.locator('#mxLpgRows .lpg-card').evaluateAll(cards=>cards.map(c=>({
+     name:c.querySelector('.mx-lpg-copy strong')?.textContent?.trim(),
      price:Number(c.querySelector('.lpg-price')?.textContent?.replace(/[^0-9]/g,'')),
-     cheapest:c.classList.contains('cheapest')})));
+     current:c.dataset.current==='true'})));
    for(const row of mirror.brands){
     assert.equal(prices.find(p=>p.name===row.name)?.price,row.price,'Initial GasWatch card '+row.name);
    }
-   assert.equal(prices.find(p=>p.name==='Regasco').cheapest,true,'Regasco cheapest initially');
+   assert.equal(await page.locator('#mxLpgBest').getAttribute('data-available'),'true');
+   assert.match(await page.locator('#mxLpgBestMeta').innerText(),/^Regasco/);
    assert.equal(await page.locator('#mxLpgStatus').count(),0,'No checked/source badge');
-   assert.equal(await page.locator('#lpgGrid .mx-lpg-freshness').count(),0,'No reference/official badges');
+   assert.equal(await page.locator('#mxLpgRows .mx-lpg-freshness').count(),0,'No reference/official badges');
    revision=1;
-   await page.evaluate(()=>document.getElementById('refreshAll')?.click());
+   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
    await page.waitForFunction(()=>{
-    const cards=[...document.querySelectorAll('#lpgGrid .lpg-card')];
-    const val=name=>Number(cards.find(c=>c.querySelector('.lpg-name')?.textContent?.trim()===name)
+    const cards=[...document.querySelectorAll('#mxLpgRows .lpg-card')];
+    const val=name=>Number(cards.find(c=>c.querySelector('.mx-lpg-copy strong')?.textContent?.trim()===name)
        ?.querySelector('.lpg-price')?.textContent?.replace(/[^0-9]/g,''));
     return val('Regasco')===1600&&val('Petron Gasul')===1477;
    },null,{timeout:14000});
-   const cheap=await page.locator('#lpgGrid .lpg-card.cheapest .lpg-name').allInnerTexts();
-   assert.deepEqual(cheap,['Solane'],'Lowest-price highlight must change with updated cards');
-   console.log('PASS',width,'all six GasWatch price cards; refresh updates actual numbers; no badges');
+   assert.match(await page.locator('#mxLpgBestMeta').innerText(),/^Solane/,'Lowest-price summary must change with updated rows');
+   console.log('PASS',width,'all six current LPG rows; reconnect refresh updates numbers and lowest-price summary');
    await ctx.close();
   }
  }finally{await browser.close()}
