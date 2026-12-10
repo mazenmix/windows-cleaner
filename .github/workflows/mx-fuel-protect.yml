@@ -9,6 +9,11 @@ on:
       - daily-cost-watch.html
       - assets/celebrity-news.js
       - assets/celebrity-news.css
+      - assets/news-refinement.css
+      - functions/api/celebrities.js
+      - functions/_lib/celebrity-policy.js
+      - scripts/test-celebrity-policy.mjs
+      - scripts/test-news-refinement.cjs
       - assets/typhoon-live.js
       - assets/typhoon-live.css
       - assets/global-typhoon-alert.js
@@ -62,6 +67,8 @@ jobs:
         run: npm install --no-save --no-package-lock --no-audit --no-fund javascript-obfuscator@4.1.1 html-minifier-terser@7.2.0 clean-css@5.3.3 playwright@1.58.2
       - name: Protect all pages and the additional news bundle
         run: node scripts/protect-fuel.cjs
+      - name: Verify strict celebrity article classification
+        run: node --test scripts/test-celebrity-policy.mjs
       - name: Unit test verified PAGASA parser
         run: node scripts/test-pagasa-live.mjs
       - name: Verify fresh-only PAGASA weather news RSS
@@ -128,6 +135,8 @@ jobs:
             }finally{await browser.close();}
           })().catch(e=>{console.error(e);process.exitCode=1;});
           NODE
+      - name: Verify news identity, categories, sliders and cache migration
+        run: node scripts/test-news-refinement.cjs
       - name: Test PAGASA alert on phone and desktop in active, clear, and offline states
         run: node scripts/test-pagasa-browser.cjs
       - name: Test live typhoon logo alert on every page and device

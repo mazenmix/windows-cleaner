@@ -1,19 +1,20 @@
+import {isCelebrityStory} from "../_lib/celebrity-policy.js";
 // MX NEWS — Celebrity / showbiz desk, public published stories only.
 // RSS is refreshed periodically; this is not a wire-service priority feed.
 const CACHE_SECONDS=45, LAST_GOOD_SECONDS=3600;
 const MAX_AGE_MS=48*3600*1000;
 const FEEDS=[
-  {name:"PHILSTAR ENTERTAINMENT",kind:"rss",url:"https://www.philstar.com/rss/entertainment",source:"Philstar",local:true},
-  {name:"RAPPLER ENTERTAINMENT",kind:"rss",url:"https://www.rappler.com/entertainment/feed/",source:"Rappler",local:true},
-  {name:"ABS-CBN ENTERTAINMENT",kind:"rss",url:"https://www.abs-cbn.com/feed2",source:"ABS-CBN",local:false},
-  {name:"GMA NEWS SHOWBIZ",kind:"rss",url:"https://data.gmanews.tv/gno/rss/news/feed.xml",source:"GMA News",local:false},
-  {name:"INQUIRER HEADLINES",kind:"rss",url:"https://www.inquirer.net/fullfeed",source:"Inquirer",local:false},
-  {name:"MANILA BULLETIN ENTERTAINMENT",kind:"rss",url:"https://mb.com.ph/rss/articles/entertainment",source:"Manila Bulletin",local:true},
-  {name:"MANILA TIMES ENTERTAINMENT",kind:"rss",url:"https://www.manilatimes.net/entertainment/feed/",source:"Manila Times",local:true},
-  {name:"PEP PH LATEST",kind:"rss",url:"https://www.pep.ph/rss",source:"PEP.ph",local:true},
-  {name:"VARIETY HOLLYWOOD",kind:"rss",url:"https://variety.com/feed/",source:"Variety",local:true},
-  {name:"DEADLINE HOLLYWOOD",kind:"rss",url:"https://deadline.com/feed/",source:"Deadline",local:true},
-  {name:"BILLBOARD MUSIC",kind:"rss",url:"https://www.billboard.com/feed/",source:"Billboard",local:true},
+  {name:"PHILSTAR ENTERTAINMENT",kind:"rss",url:"https://www.philstar.com/rss/entertainment",source:"Philstar"},
+  {name:"RAPPLER ENTERTAINMENT",kind:"rss",url:"https://www.rappler.com/entertainment/feed/",source:"Rappler"},
+  {name:"ABS-CBN ENTERTAINMENT",kind:"rss",url:"https://www.abs-cbn.com/feed2",source:"ABS-CBN"},
+  {name:"GMA NEWS SHOWBIZ",kind:"rss",url:"https://data.gmanews.tv/gno/rss/news/feed.xml",source:"GMA News"},
+  {name:"INQUIRER HEADLINES",kind:"rss",url:"https://www.inquirer.net/fullfeed",source:"Inquirer"},
+  {name:"MANILA BULLETIN ENTERTAINMENT",kind:"rss",url:"https://mb.com.ph/rss/articles/entertainment",source:"Manila Bulletin"},
+  {name:"MANILA TIMES ENTERTAINMENT",kind:"rss",url:"https://www.manilatimes.net/entertainment/feed/",source:"Manila Times"},
+  {name:"PEP PH LATEST",kind:"rss",url:"https://www.pep.ph/rss",source:"PEP.ph"},
+  {name:"VARIETY HOLLYWOOD",kind:"rss",url:"https://variety.com/feed/",source:"Variety"},
+  {name:"DEADLINE HOLLYWOOD",kind:"rss",url:"https://deadline.com/feed/",source:"Deadline"},
+  {name:"BILLBOARD MUSIC",kind:"rss",url:"https://www.billboard.com/feed/",source:"Billboard"},
   {name:"SHOWBIZ PH",kind:"google",query:"Philippines showbiz celebrities actor actress singer entertainment when:2d"},
   {name:"LOCAL STARS",kind:"google",query:"Filipino celebrity TV star actress actor romance music when:2d"},
   {name:"PEP PH",kind:"google",query:"site:pep.ph celebrity showbiz when:2d"},
@@ -57,17 +58,12 @@ function rssImage(block,description){
  }
  return "";
 }
-function titleIsCelebrity(headline){
- const t=headline.toLowerCase();
- if(/filipino|showbiz|celebrity|celebrit|entertainment|hollywood|kapamilya|kapuso|actor|actress|star|film|movie|singer|concert|performer|artist|music|album|k-pop|korean|miss universe|pageant|red carpet|fashion|dating|romance|wedding|engage|breakup|ex-boyfriend|ex-girlfriend|tv series|netflix|grammy|emmy|oscar|billboard/.test(t))return true;
- return false;
-}
-function createItem({title,url,date,description,image,source,local=false,curated=false}){
+function createItem({title,url,date,description,image,source,categories=[]}){
  const headline=plain(title).replace(/\s+-\s+(?:Philstar\.com|PEP\.ph|GMA News Online|ABS-CBN News|Rappler)$/i,"").trim();
  const ts=Date.parse(plain(date));
  const age=Date.now()-ts;
  if(!headline||headline.length<16||!/^https?:\/\//i.test(url)||!Number.isFinite(ts)||age< -300000||age>MAX_AGE_MS)return null;
- if(!local&&!curated&&!titleIsCelebrity(headline))return null;
+ if(!isCelebrityStory({headline,url,categories}))return null;
  if(/(?:crypto|trading bot|betting odds|lottery|stock quote|live weather)\b/i.test(headline))return null;
  return {
   headline,source:sourceName(source)||"Entertainment",url,
@@ -93,8 +89,7 @@ function parseFeed(xml,feed){
    title:tag(block,"title"),url:link,
    date:tag(block,"pubDate")||tag(block,"published")||tag(block,"updated")||tag(block,"dc:date"),
    description,image:rssImage(block,description),
-   source,local:feed.local===true||/\/entertainment\/feed|\/rss\/entertainment/i.test(feed.url),
-   curated:feed.kind==="google"
+   source,categories:[...block.matchAll(/<category\b[^>]*>([\s\S]*?)<\/category>/gi)].map(m=>plain(m[1]))
   });
   if(item)out.push(item);
  }
@@ -156,8 +151,8 @@ function json(data,status=200,ttl=CACHE_SECONDS){
 }
 export async function onRequestGet(context){
  const cache=caches.default,origin=new URL(context.request.url).origin;
- const fresh=new Request(origin+"/api/celebrities-cache-v7-direct-images");
- const last=new Request(origin+"/api/celebrities-last-good-v7-direct-images");
+ const fresh=new Request(origin+"/api/celebrities-cache-v8-strict-arts");
+ const last=new Request(origin+"/api/celebrities-last-good-v8-strict-arts");
  const hit=await cache.match(fresh);if(hit)return hit;
  try{
   const results=await Promise.allSettled(FEEDS.map(fetchFeed));
@@ -199,7 +194,7 @@ export async function onRequestGet(context){
  }catch(e){
   const previous=await cache.match(last);
   if(previous){
-   try{const data=await previous.json();const items=(data.items||[]).filter(x=>Date.now()-Number(x.ts||0)<MAX_AGE_MS);
+   try{const data=await previous.json();const items=(data.items||[]).filter(x=>Date.now()-Number(x.ts||0)<MAX_AGE_MS&&isCelebrityStory(x));
     if(items.length)return json({...data,items,featured:(data.featured||[]).filter(x=>items.some(y=>y.url===x.url)),live:false,stale:true,note:"Showing last verified published stories while feeds reconnect."},200,15);
    }catch(_){}
   }
