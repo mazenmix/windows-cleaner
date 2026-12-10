@@ -61,7 +61,7 @@ async function assertMobileControls(page,root,buttons,content){
    await page.screenshot({path:'/tmp/mxfuel-news-'+width+'.png',fullPage:false});
    await page.locator('[data-cat="Celebrity"]').click();
    await page.waitForSelector('.celeb-slide-arrow.next');
-   if(width<=760)await assertMobileControls(page,'.celeb-slider','.celeb-slide-arrow','.celeb-copy,.celeb-slide-counter');
+   if(width<=760)await assertMobileControls(page,'.celeb-slider','.celeb-slide-arrow','.celeb-copy .celeb-tag,.celeb-copy h2,.celeb-copy p,.celeb-caption,.celeb-slide-counter');
    assert.ok(!(await page.locator('#mxCelebrityStage').innerText()).includes('rice farmers'));
    const first=await page.locator('.celeb-slide-link h2').innerText();
    await page.locator('.celeb-slide-arrow.next').click();
