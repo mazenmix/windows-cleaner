@@ -1,34 +1,48 @@
-/* MX news identity and shared carousel controls. */
+/* Transparent MX identity and quiet, precisely centered slideshow controls. */
 body .topbar .nav .brand .logo,
 body .topbar .nav:has(>#visitorStats)>.brand .logo {
-  width:66px;height:34px;padding:0;border:0;border-radius:0;
-  background:transparent;box-shadow:none;overflow:visible;
+  width:68px;height:34px;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;position:relative;
 }
 body .topbar .brand .logo img {
-  width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;
-  filter:drop-shadow(0 2px 7px rgba(150,197,226,.13));
+  width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:none;opacity:0;
+}
+body .topbar .brand .logo::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,#fff 20%,#edf3fc 65%,#bdd0e5);
+  -webkit-mask:url("./mx-logo-news.webp?v=20261210-cutout") center/contain no-repeat;
+  mask:url("./mx-logo-news.webp?v=20261210-cutout") center/contain no-repeat;
+  mask-mode:luminance;
+}
+body .topbar .nav:has(>#visitorStats)>.brand {gap:12px;}
+body .topbar .brand .brandcopy {
+  padding-left:13px;border-left:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:center;min-height:27px;
+}
+body .topbar .nav:has(>#visitorStats)>.brand .brandcopy strong {
+  font-size:18px!important;font-weight:750;letter-spacing:2.2px!important;
+  color:#ffd1ab;line-height:1.2;
 }
 body main.main #hero .hero-nav,
 body #mxCelebrityStage .celeb-slide-arrow {
-  --arrow-accent:255,167,91;
-  width:44px;height:44px;min-width:44px;min-height:44px;
-  padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;
-  background:linear-gradient(145deg,rgba(30,43,57,.82),rgba(8,15,25,.8));
-  color:transparent;font-size:0;opacity:1;outline:none;
-  display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transform:translateY(-50%);transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+  --control-accent:255,185,128;
+  width:44px;height:48px;min-width:44px;min-height:48px;
+  padding:0;border:1px solid rgba(255,255,255,.27);border-radius:14px;
+  background:rgba(8,17,29,.76);color:transparent;font-size:0;line-height:0;
+  opacity:1;outline:none;display:block;box-shadow:none;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transform:translateY(-50%);transition:background .18s,border-color .18s,transform .18s;
   -webkit-tap-highlight-color:transparent;
 }
-body #mxCelebrityStage .celeb-slide-arrow {--arrow-accent:255,163,207;}
+body #mxCelebrityStage .celeb-slide-arrow {--control-accent:255,176,215;}
 body main.main #hero .hero-nav::before,
 body #mxCelebrityStage .celeb-slide-arrow::before {
-  content:"";position:static;width:8px;height:8px;
-  border:0;border-top:2px solid #fff;border-right:2px solid #fff;
-  border-radius:1px;background:none;box-shadow:none;transform:translateX(-2px) rotate(45deg);
+  content:"";position:absolute;inset:0;width:auto;height:auto;
+  border:0;border-radius:0;box-shadow:none;transform:none;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m9 5 7 7-7 7' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px 20px no-repeat;
 }
 body main.main #hero .hero-nav.prev::before,
-body #mxCelebrityStage .celeb-slide-arrow.prev::before {transform:translateX(2px) rotate(225deg);}
+body #mxCelebrityStage .celeb-slide-arrow.prev::before {transform:rotate(180deg);}
 body main.main #hero .hero-nav::after,
 body #mxCelebrityStage .celeb-slide-arrow::after {content:none;}
 body main.main #hero .hero-nav.prev,
@@ -38,17 +52,15 @@ body #mxCelebrityStage .celeb-slide-arrow.next {right:16px;}
 @media(hover:hover) {
   body main.main #hero .hero-nav:hover,
   body #mxCelebrityStage .celeb-slide-arrow:hover {
-    border-color:rgba(var(--arrow-accent),.8);
-    background:linear-gradient(145deg,rgba(52,62,77,.94),rgba(18,25,37,.94));
-    box-shadow:0 5px 22px rgba(0,0,0,.3),0 0 0 3px rgba(var(--arrow-accent),.1);
-    transform:translateY(-50%) scale(1.05);
+    border-color:rgba(var(--control-accent),.8);background:rgba(27,39,55,.96);box-shadow:none;
   }
 }
 body main.main #hero .hero-nav:focus-visible,
-body #mxCelebrityStage .celeb-slide-arrow:focus-visible {outline:2px solid rgb(var(--arrow-accent));outline-offset:3px;}
+body #mxCelebrityStage .celeb-slide-arrow:focus-visible {outline:2px solid rgb(var(--control-accent));outline-offset:3px;}
 body main.main #hero .hero-nav:active,
-body #mxCelebrityStage .celeb-slide-arrow:active {transform:translateY(-50%) scale(.94);}
+body #mxCelebrityStage .celeb-slide-arrow:active {transform:translateY(-50%) scale(.96);}
 @media(max-width:580px) {
+  body .topbar .nav:has(>#visitorStats)>.brand .brandcopy strong {font-size:16px!important;letter-spacing:1.8px!important;}
   body main.main #hero .hero-nav.prev,
   body #mxCelebrityStage .celeb-slide-arrow.prev {left:10px;}
   body main.main #hero .hero-nav.next,
