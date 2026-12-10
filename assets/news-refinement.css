@@ -66,6 +66,27 @@ body #mxCelebrityStage .celeb-slide-arrow:active {transform:translateY(-50%) sca
   body main.main #hero .hero-nav.next,
   body #mxCelebrityStage .celeb-slide-arrow.next {right:10px;}
 }
+/* Keep navigation in the photo's top corners, clear of the article text. */
+@media(max-width:760px) {
+  body main.main #hero .hero-nav,
+  body #mxCelebrityStage .celeb-slide-arrow {
+    top:12px;bottom:auto;width:44px;height:44px;min-height:44px;
+    border-radius:12px;transform:none;
+  }
+  body main.main #hero .hero-nav.prev,
+  body #mxCelebrityStage .celeb-slide-arrow.prev {left:12px;right:auto;}
+  body main.main #hero .hero-nav.next,
+  body #mxCelebrityStage .celeb-slide-arrow.next {right:12px;left:auto;}
+  body main.main #hero .hero-nav:active,
+  body #mxCelebrityStage .celeb-slide-arrow:active {transform:scale(.96);}
+  body main.main #hero .hero-content {padding:76px 20px 44px;}
+  body #mxCelebrityStage .celeb-slide-link {
+    position:relative;inset:auto;display:flex;align-items:flex-end;min-height:inherit;
+  }
+  body #mxCelebrityStage .celeb-slider .celeb-copy {
+    position:relative;inset:auto;width:100%;padding:76px 20px 48px;
+  }
+}
 @media(prefers-reduced-motion:reduce) {
   body main.main #hero .hero-nav,
   body #mxCelebrityStage .celeb-slide-arrow {transition:none;}
