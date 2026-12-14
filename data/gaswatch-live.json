@@ -2,7 +2,7 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-12-13T22:29:33.099Z",
+  "rendered_at": "2026-12-14T10:07:58.660Z",
   "fuel": [
     {
       "name": "Shell",
@@ -166,8 +166,8 @@
         -3
       ],
       "prem95": [
-        70.57,
-        -3.1
+        70.58,
+        -3.09
       ],
       "prem97": [
         72.01,
