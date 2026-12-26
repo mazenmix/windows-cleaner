@@ -2,7 +2,7 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-12-26T03:26:23.290Z",
+  "rendered_at": "2026-12-26T20:19:18.167Z",
   "fuel": [
     {
       "name": "Shell",
@@ -37,16 +37,16 @@
       "name": "Petron",
       "stations": 240,
       "diesel": [
-        83.78,
-        -2.82
-      ],
-      "premDiesel": [
-        87.11,
+        83.79,
         -2.81
       ],
+      "premDiesel": [
+        87.08,
+        -2.84
+      ],
       "unleaded91": [
-        67.45,
-        -3.11
+        67.46,
+        -3.1
       ],
       "eGas": null,
       "prem95": [
@@ -54,8 +54,8 @@
         -3.16
       ],
       "prem97": [
-        76.92,
-        -3.03
+        76.93,
+        -3.02
       ],
       "kerosene": [
         115.18,
@@ -158,16 +158,16 @@
       ],
       "premDiesel": null,
       "unleaded91": [
-        67.19,
-        -3.17
+        67.18,
+        -3.18
       ],
       "eGas": [
         94.98,
         -3
       ],
       "prem95": [
-        70.67,
-        -3
+        70.65,
+        -3.02
       ],
       "prem97": [
         72.01,
