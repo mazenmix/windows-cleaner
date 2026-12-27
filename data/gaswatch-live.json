@@ -2,7 +2,7 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-12-26T20:19:18.167Z",
+  "rendered_at": "2026-12-27T09:32:14.070Z",
   "fuel": [
     {
       "name": "Shell",
@@ -121,28 +121,28 @@
       "name": "Seaoil",
       "stations": 71,
       "diesel": [
-        82.92,
-        -2.82
+        82.85,
+        -2.89
       ],
       "premDiesel": [
         88.83,
         -2.6
       ],
       "unleaded91": [
-        65.65,
-        -3.38
+        65.66,
+        -3.37
       ],
       "eGas": [
         97.91,
         -3
       ],
       "prem95": [
-        66.82,
-        -3.31
+        66.83,
+        -3.3
       ],
       "prem97": [
-        69.36,
-        -3.35
+        69.38,
+        -3.33
       ],
       "kerosene": [
         120.28,
@@ -153,8 +153,8 @@
       "name": "Unioil",
       "stations": 83,
       "diesel": [
-        82.72,
-        -2.55
+        82.69,
+        -2.58
       ],
       "premDiesel": null,
       "unleaded91": [
