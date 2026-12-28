@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T02:49:39.138079+00:00",
+  "fetched_at": "2026-12-28T10:34:00.225353+00:00",
   "provider": "BDO",
   "rates": {
     "AUD": [
@@ -31,8 +31,8 @@
       49.8283
     ],
     "USD": [
-      63.9,
-      64.4
+      63.95,
+      64.45
     ]
   },
   "source_url": "https://www.bdo.com.ph/forex?wmode=full",
