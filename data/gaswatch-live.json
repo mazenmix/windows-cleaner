@@ -2,14 +2,14 @@
   "provider": "GasWatch PH",
   "source_url": "https://gaswatchph.com/",
   "updated": "November 24, 2026",
-  "rendered_at": "2026-12-29T01:16:19.545Z",
+  "rendered_at": "2026-12-30T09:58:46.992Z",
   "fuel": [
     {
       "name": "Shell",
       "stations": 204,
       "diesel": [
-        84.59,
-        -2.82
+        84.5,
+        -2.91
       ],
       "premDiesel": [
         90.28,
